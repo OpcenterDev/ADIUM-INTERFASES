@@ -1,0 +1,83 @@
+Error: El campo 'messageID' es obligatorio y debe ser texto.
+    at requiredString (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:24:19)
+    at getRevisionData (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:80:16)
+    at C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:89:22
+    at Layer.handle [as handle_request] (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:280:10) {
+  statusCode: 400
+}
+Error: El campo 'messageID' es obligatorio y debe ser texto.
+    at requiredString (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:24:19)
+    at getRevisionData (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:80:16)
+    at C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:89:22
+    at Layer.handle [as handle_request] (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:280:10) {
+  statusCode: 400
+}
+Error: El campo 'messageID' es obligatorio y debe ser texto.
+    at requiredString (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:24:19)
+    at getRevisionData (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:80:16)
+    at C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:89:22
+    at Layer.handle [as handle_request] (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:280:10) {
+  statusCode: 400
+}
+Error: El campo 'messageID' es obligatorio y debe ser texto.
+    at requiredString (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:24:19)
+    at getRevisionData (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:80:16)
+    at C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:89:22
+    at Layer.handle [as handle_request] (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:280:10) {
+  statusCode: 400
+}
+Error: El campo 'messageID' es obligatorio y debe ser texto.
+    at requiredString (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:24:19)
+    at getRevisionData (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:80:16)
+    at C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:89:22
+    at Layer.handle [as handle_request] (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:280:10) {
+  statusCode: 400
+}
+Error: El campo 'messageID' es obligatorio y debe ser texto.
+    at requiredString (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:24:19)
+    at getRevisionData (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:80:16)
+    at C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js:89:22
+    at Layer.handle [as handle_request] (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\express\lib\router\index.js:280:10) {
+  statusCode: 400
+}
+◇ injected env (4) from .env
+◇ injected env (4) from .env
+◇ injected env (5) from .env
+◇ injected env (8) from .env
+◇ injected env (8) from .env

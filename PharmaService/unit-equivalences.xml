@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Equivalencias entre la unidad recibida desde QAD y la unidad enviada a Pharma.
+  Las entradas con target vacío quedan sin conversión hasta completar el código.
+-->
+<unitEquivalences>
+  <unit incoming="CJ" target="" multiplier="1" />
+  <unit incoming="GR" target="g" multiplier="1" />
+  <unit incoming="IG" target="" multiplier="1" />
+  <unit incoming="KG" target="kg" multiplier="1" />
+  <unit incoming="LB" target="lb" multiplier="1" />
+  <unit incoming="LT" target="l" multiplier="1" />
+  <unit incoming="M2" target="" multiplier="1" />
+  <unit incoming="MC" target="" multiplier="1" />
+  <unit incoming="MG" target="mg" multiplier="1" />
+  <unit incoming="MI" target="ku" multiplier="1" />
+  <unit incoming="ML" target="ml" multiplier="1" />
+  <unit incoming="MT" target="m" multiplier="1" />
+  <unit incoming="MU" target="" multiplier="1" />
+  <unit incoming="OU" target="" multiplier="1" />
+  <unit incoming="UG" target="g" multiplier="0.000001" />
+  <unit incoming="UI" target="ui" multiplier="1" />
+  <unit incoming="UN" target="ui" multiplier="1" />
+  <unit incoming="US" target="" multiplier="1" />
+</unitEquivalences>

@@ -1,0 +1,164 @@
+2026-11-25 11:26:54 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js" --scriptoptions= --log "PharmaMonitoring wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-25 11:26:54 - Started 16492
+2026-11-25 11:28:53 - Stopping pharmamonitoring.exe
+2026-11-25 11:28:53 - ProcessKill 16492
+2026-11-25 11:28:53 - Found child process: 78668 Name: conhost.exe
+2026-11-25 11:28:53 - Found child process: 21188 Name: node.exe
+2026-11-25 11:28:53 - Stopping process 78668
+2026-11-25 11:28:53 - Send SIGINT 78668
+2026-11-25 11:28:53 - SIGINT to 78668 failed - Killing as fallback
+2026-11-25 11:28:53 - Stopping process 21188
+2026-11-25 11:28:53 - Send SIGINT 21188
+2026-11-25 11:28:53 - SIGINT to 21188 failed - Killing as fallback
+2026-11-25 11:28:53 - Stopping process 16492
+2026-11-25 11:28:53 - Send SIGINT 16492
+2026-11-25 11:28:53 - SIGINT to 16492 failed - Killing as fallback
+2026-11-25 11:28:53 - Finished pharmamonitoring.exe
+2026-11-25 11:40:28 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js" --scriptoptions= --log "PharmaMonitoring wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-25 11:40:28 - Started 33556
+2026-11-25 11:45:09 - Stopping pharmamonitoring.exe
+2026-11-25 11:45:09 - ProcessKill 33556
+2026-11-25 11:45:09 - Found child process: 89472 Name: conhost.exe
+2026-11-25 11:45:09 - Found child process: 59560 Name: node.exe
+2026-11-25 11:45:09 - Stopping process 89472
+2026-11-25 11:45:09 - Send SIGINT 89472
+2026-11-25 11:45:09 - SIGINT to 89472 failed - Killing as fallback
+2026-11-25 11:45:09 - Stopping process 59560
+2026-11-25 11:45:09 - Send SIGINT 59560
+2026-11-25 11:45:09 - SIGINT to 59560 failed - Killing as fallback
+2026-11-25 11:45:09 - Stopping process 33556
+2026-11-25 11:45:10 - Send SIGINT 33556
+2026-11-25 11:45:10 - SIGINT to 33556 failed - Killing as fallback
+2026-11-25 11:45:10 - Finished pharmamonitoring.exe
+2026-11-25 11:45:30 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js" --scriptoptions= --log "PharmaMonitoring wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-25 11:45:30 - Started 35128
+2026-11-25 11:45:55 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js" --scriptoptions= --log "PharmaMonitoring wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-25 11:45:55 - Started 84268
+2026-11-25 11:46:59 - Stopping pharmamonitoring.exe
+2026-11-25 11:46:59 - ProcessKill 84268
+2026-11-25 11:46:59 - Found child process: 32036 Name: conhost.exe
+2026-11-25 11:46:59 - Found child process: 63972 Name: node.exe
+2026-11-25 11:46:59 - Stopping process 32036
+2026-11-25 11:46:59 - Send SIGINT 32036
+2026-11-25 11:46:59 - SIGINT to 32036 failed - Killing as fallback
+2026-11-25 11:46:59 - Stopping process 63972
+2026-11-25 11:46:59 - Send SIGINT 63972
+2026-11-25 11:46:59 - SIGINT to 63972 failed - Killing as fallback
+2026-11-25 11:46:59 - Stopping process 84268
+2026-11-25 11:46:59 - Send SIGINT 84268
+2026-11-25 11:46:59 - SIGINT to 84268 failed - Killing as fallback
+2026-11-25 11:46:59 - Finished pharmamonitoring.exe
+2026-11-25 11:52:28 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js" --scriptoptions= --log "PharmaMonitoring wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-25 11:52:28 - Started 85092
+2026-11-26 04:31:32 - Stopping pharmamonitoring.exe
+2026-11-26 04:31:32 - ProcessKill 85092
+2026-11-26 04:31:32 - Found child process: 42640 Name: conhost.exe
+2026-11-26 04:31:32 - Found child process: 43276 Name: node.exe
+2026-11-26 04:31:32 - Stopping process 42640
+2026-11-26 04:31:32 - Send SIGINT 42640
+2026-11-26 04:31:32 - SIGINT to 42640 failed - Killing as fallback
+2026-11-26 04:31:32 - Stopping process 43276
+2026-11-26 04:31:32 - Send SIGINT 43276
+2026-11-26 04:31:32 - SIGINT to 43276 failed - Killing as fallback
+2026-11-26 04:31:32 - Stopping process 85092
+2026-11-26 04:31:32 - Send SIGINT 85092
+2026-11-26 04:31:32 - SIGINT to 85092 failed - Killing as fallback
+2026-11-26 04:31:32 - Finished pharmamonitoring.exe
+2026-11-26 04:31:38 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js" --scriptoptions= --log "PharmaMonitoring wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-26 04:31:38 - Started 64744
+2026-11-26 04:42:11 - Stopping pharmamonitoring.exe
+2026-11-26 04:42:11 - ProcessKill 64744
+2026-11-26 04:42:11 - Found child process: 97432 Name: conhost.exe
+2026-11-26 04:42:11 - Found child process: 71804 Name: node.exe
+2026-11-26 04:42:11 - Stopping process 97432
+2026-11-26 04:42:11 - Send SIGINT 97432
+2026-11-26 04:42:11 - SIGINT to 97432 failed - Killing as fallback
+2026-11-26 04:42:11 - Stopping process 71804
+2026-11-26 04:42:11 - Send SIGINT 71804
+2026-11-26 04:42:11 - SIGINT to 71804 failed - Killing as fallback
+2026-11-26 04:42:11 - Stopping process 64744
+2026-11-26 04:42:11 - Send SIGINT 64744
+2026-11-26 04:42:11 - SIGINT to 64744 failed - Killing as fallback
+2026-11-26 04:42:11 - Finished pharmamonitoring.exe
+2026-11-26 04:42:16 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js" --scriptoptions= --log "PharmaMonitoring wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-26 04:42:16 - Started 94364
+2026-11-26 04:46:01 - Stopping pharmamonitoring.exe
+2026-11-26 04:46:01 - ProcessKill 94364
+2026-11-26 04:46:01 - Found child process: 39496 Name: conhost.exe
+2026-11-26 04:46:01 - Found child process: 72792 Name: node.exe
+2026-11-26 04:46:01 - Stopping process 39496
+2026-11-26 04:46:01 - Send SIGINT 39496
+2026-11-26 04:46:01 - SIGINT to 39496 failed - Killing as fallback
+2026-11-26 04:46:01 - Stopping process 72792
+2026-11-26 04:46:01 - Send SIGINT 72792
+2026-11-26 04:46:01 - SIGINT to 72792 failed - Killing as fallback
+2026-11-26 04:46:01 - Stopping process 94364
+2026-11-26 04:46:01 - Send SIGINT 94364
+2026-11-26 04:46:01 - SIGINT to 94364 failed - Killing as fallback
+2026-11-26 04:46:01 - Finished pharmamonitoring.exe
+2026-11-26 04:46:06 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js" --scriptoptions= --log "PharmaMonitoring wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-26 04:46:06 - Started 88672
+2026-11-26 04:46:36 - Stopping pharmamonitoring.exe
+2026-11-26 04:46:36 - ProcessKill 88672
+2026-11-26 04:46:36 - Found child process: 53792 Name: conhost.exe
+2026-11-26 04:46:36 - Found child process: 92312 Name: node.exe
+2026-11-26 04:46:36 - Stopping process 53792
+2026-11-26 04:46:36 - Send SIGINT 53792
+2026-11-26 04:46:36 - SIGINT to 53792 failed - Killing as fallback
+2026-11-26 04:46:36 - Stopping process 92312
+2026-11-26 04:46:36 - Send SIGINT 92312
+2026-11-26 04:46:36 - SIGINT to 92312 failed - Killing as fallback
+2026-11-26 04:46:36 - Stopping process 88672
+2026-11-26 04:46:36 - Send SIGINT 88672
+2026-11-26 04:46:36 - SIGINT to 88672 failed - Killing as fallback
+2026-11-26 04:46:36 - Finished pharmamonitoring.exe
+2026-11-26 04:46:36 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js" --scriptoptions= --log "PharmaMonitoring wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-26 04:46:36 - Started 55448
+2026-11-26 11:22:40 - Stopping pharmamonitoring.exe
+2026-11-26 11:22:40 - ProcessKill 55448
+2026-11-26 11:22:40 - Found child process: 19640 Name: conhost.exe
+2026-11-26 11:22:40 - Found child process: 92836 Name: node.exe
+2026-11-26 11:22:40 - Stopping process 19640
+2026-11-26 11:22:40 - Send SIGINT 19640
+2026-11-26 11:22:40 - SIGINT to 19640 failed - Killing as fallback
+2026-11-26 11:22:40 - Stopping process 92836
+2026-11-26 11:22:40 - Send SIGINT 92836
+2026-11-26 11:22:40 - SIGINT to 92836 failed - Killing as fallback
+2026-11-26 11:22:40 - Stopping process 55448
+2026-11-26 11:22:40 - Send SIGINT 55448
+2026-11-26 11:22:40 - SIGINT to 55448 failed - Killing as fallback
+2026-11-26 11:22:40 - Finished pharmamonitoring.exe
+2026-11-26 11:22:40 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js" --scriptoptions= --log "PharmaMonitoring wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-26 11:22:40 - Started 78528
+2026-11-26 12:03:56 - Stopping pharmamonitoring.exe
+2026-11-26 12:03:56 - ProcessKill 78528
+2026-11-26 12:03:57 - Found child process: 33720 Name: conhost.exe
+2026-11-26 12:03:57 - Found child process: 4756 Name: node.exe
+2026-11-26 12:03:57 - Stopping process 33720
+2026-11-26 12:03:57 - Send SIGINT 33720
+2026-11-26 12:03:57 - SIGINT to 33720 failed - Killing as fallback
+2026-11-26 12:03:57 - Stopping process 4756
+2026-11-26 12:03:57 - Send SIGINT 4756
+2026-11-26 12:03:57 - SIGINT to 4756 failed - Killing as fallback
+2026-11-26 12:03:57 - Stopping process 78528
+2026-11-26 12:03:57 - Send SIGINT 78528
+2026-11-26 12:03:57 - SIGINT to 78528 failed - Killing as fallback
+2026-11-26 12:03:57 - Finished pharmamonitoring.exe
+2026-11-26 12:03:57 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js" --scriptoptions= --log "PharmaMonitoring wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-26 12:03:57 - Started 92720
+2026-11-26 12:05:24 - Stopping pharmamonitoring.exe
+2026-11-26 12:05:24 - ProcessKill 92720
+2026-11-26 12:05:24 - Found child process: 91392 Name: conhost.exe
+2026-11-26 12:05:24 - Found child process: 79568 Name: node.exe
+2026-11-26 12:05:24 - Stopping process 91392
+2026-11-26 12:05:24 - Send SIGINT 91392
+2026-11-26 12:05:24 - SIGINT to 91392 failed - Killing as fallback
+2026-11-26 12:05:24 - Stopping process 79568
+2026-11-26 12:05:24 - Send SIGINT 79568
+2026-11-26 12:05:24 - SIGINT to 79568 failed - Killing as fallback
+2026-11-26 12:05:24 - Stopping process 92720
+2026-11-26 12:05:24 - Send SIGINT 92720
+2026-11-26 12:05:24 - SIGINT to 92720 failed - Killing as fallback
+2026-11-26 12:05:24 - Finished pharmamonitoring.exe
+2026-11-26 12:05:24 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js" --scriptoptions= --log "PharmaMonitoring wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-26 12:05:24 - Started 11872

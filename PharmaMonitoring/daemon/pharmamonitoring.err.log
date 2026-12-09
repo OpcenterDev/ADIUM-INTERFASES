@@ -1,0 +1,97 @@
+◇ injected env (10) from .env
+◇ injected env (13) from ..\PharmaTest\.env
+No se pudo procesar OT008-1: fetch failed
+No se pudo procesar OT0529-1: fetch failed
+No se pudo procesar OT0530-1: fetch failed
+◇ injected env (10) from .env
+◇ injected env (13) from ..\PharmaTest\.env
+node:internal/modules/cjs/loader:1568
+  throw err;
+  ^
+
+Error: Cannot find module 'jsonwebtoken'
+Require stack:
+- C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1341:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js:4:13)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Program Files\\Siemens\\SimaticIT\\Unified\\CustomServices\\PharmaMonitoring\\server.js'
+  ]
+}
+
+Node.js v24.21.0
+node:internal/modules/cjs/loader:1568
+  throw err;
+  ^
+
+Error: Cannot find module 'jsonwebtoken'
+Require stack:
+- C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1341:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js:4:13)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Program Files\\Siemens\\SimaticIT\\Unified\\CustomServices\\PharmaMonitoring\\server.js'
+  ]
+}
+
+Node.js v24.21.0
+node:internal/modules/cjs/loader:1568
+  throw err;
+  ^
+
+Error: Cannot find module 'jsonwebtoken'
+Require stack:
+- C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1341:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\PharmaMonitoring\server.js:4:13)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Program Files\\Siemens\\SimaticIT\\Unified\\CustomServices\\PharmaMonitoring\\server.js'
+  ]
+}
+
+Node.js v24.21.0
+◇ injected env (14) from .env
+◇ injected env (13) from ..\PharmaService\.env
+◇ injected env (14) from .env
+◇ injected env (13) from ..\PharmaService\.env
+◇ injected env (15) from .env
+◇ injected env (14) from ..\PharmaService\.env
+◇ injected env (15) from .env
+◇ injected env (15) from ..\PharmaService\.env
+◇ injected env (19) from .env
+◇ injected env (15) from ..\PharmaService\.env
+◇ injected env (19) from .env
+◇ injected env (15) from ..\PharmaService\.env
+◇ injected env (24) from .env
+◇ injected env (15) from ..\PharmaService\.env
+◇ injected env (24) from .env
+◇ injected env (15) from ..\PharmaService\.env
+◇ injected env (24) from .env
+◇ injected env (15) from ..\PharmaService\.env

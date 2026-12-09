@@ -1,0 +1,426 @@
+const fs = require('node:fs/promises');
+const syncFs = require('node:fs');
+const path = require('node:path');
+const { Pool } = require('pg');
+const jwt = require('jsonwebtoken');
+const { create } = require('xmlbuilder2');
+const { fetchWithTls } = require('./tls');
+
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+if (!process.env.PGPASSWORD) {
+  require('dotenv').config({
+    path: path.resolve(__dirname, '../PharmaService/.env'),
+    override: false,
+  });
+}
+
+const requiredEnv = [
+  'PGPASSWORD',
+  'TEMPORARY_REVISION_XML_PATH',
+  'QAD_SOAP_URL',
+  'QAD_BUFFER_URL',
+  'SERVICE_CLIENT_ID',
+  'SERVICE_CLIENT_SECRET',
+  'QAD_AUTH_USUARIO',
+  'QAD_AUTH_PASSWORD',
+  'QAD_AUTH_DNS',
+  'QAD_AUTH_SISTEMA',
+  'QAD_AUTH_DOMINIO',
+];
+
+for (const name of requiredEnv) {
+  if (!process.env[name]) throw new Error(`Falta ${name} en el entorno`);
+}
+
+const XML_PATH = path.resolve(__dirname, process.env.TEMPORARY_REVISION_XML_PATH);
+const QAD_SOAP_URL = process.env.QAD_SOAP_URL;
+const QAD_BUFFER_URL = process.env.QAD_BUFFER_URL;
+const MONITOR_INTERVAL_MS = Number(process.env.MONITOR_INTERVAL_MS || 30000);
+const PENDING_TIMEOUT_MS = Number(process.env.PENDING_TIMEOUT_MS || 600000);
+const SERVICE_JWT_ISSUER = process.env.SERVICE_JWT_ISSUER || 'pharma-integration';
+const SERVICE_JWT_AUDIENCE = process.env.SERVICE_JWT_AUDIENCE || 'pharma-services';
+const MONITOR_LOG_PATH = path.resolve(
+  process.env.PHARMA_MONITORING_LOG_PATH || path.join(__dirname, 'logs', 'monitoring.log'),
+);
+
+syncFs.mkdirSync(path.dirname(MONITOR_LOG_PATH), { recursive: true });
+
+function writeMonitoringLog(event, details = {}) {
+  try {
+    syncFs.appendFileSync(
+      MONITOR_LOG_PATH,
+      `${JSON.stringify({ timestamp: new Date().toISOString(), event, ...details })}\n`,
+      'utf8',
+    );
+  } catch (error) {
+    console.error('No se pudo escribir el log de PharmaMonitoring:', error.message);
+  }
+}
+
+const pool = new Pool({
+  host: process.env.PGHOST,
+  port: Number(process.env.PGPORT || 5432),
+  database: process.env.PGDATABASE,
+  user: process.env.PGUSER,
+  password: process.env.PGPASSWORD,
+  ssl: process.env.PGSSLMODE === 'disable' ? false : { rejectUnauthorized: false },
+});
+
+function sqlIdentifier(name, value) {
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(value || '')) {
+    throw new Error(`${name} debe ser un identificador SQL válido`);
+  }
+  return `"${value}"`;
+}
+
+const LIVE_SCHEMA = sqlIdentifier(
+  "OPCENTER_LIVE_SCHEMA",
+  process.env.OPCENTER_LIVE_SCHEMA || "live1234",
+);
+
+const processing = new Set();
+let stopped = false;
+let stateListener = null;
+
+function serviceAuthorization() {
+  const token = jwt.sign(
+    { client_id: process.env.SERVICE_CLIENT_ID, scope: 'qadbuffer:write' },
+    process.env.SERVICE_CLIENT_SECRET,
+    {
+      algorithm: 'HS256',
+      issuer: SERVICE_JWT_ISSUER,
+      audience: SERVICE_JWT_AUDIENCE,
+      subject: `service:${process.env.SERVICE_CLIENT_ID}`,
+      jwtid: require('node:crypto').randomUUID(),
+      expiresIn: '5m',
+    },
+  );
+  return `Bearer ${token}`;
+}
+
+function xmlEscape(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
+function redactSoap(xml) {
+  return String(xml || '')
+    .replace(/(<(?:[A-Za-z0-9_-]+:)?password\b[^>]*>)[\s\S]*?(<\/(?:[A-Za-z0-9_-]+:)?password>)/gi, '$1[REDACTED]$2')
+    .replace(/(<(?:[A-Za-z0-9_-]+:)?token\b[^>]*>)[\s\S]*?(<\/(?:[A-Za-z0-9_-]+:)?token>)/gi, '$1[REDACTED]$2');
+}
+
+function soapEnvelope(operationXml) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:urn="urn:qad:ws_ebr:ws_ebr">
+  <soapenv:Header/>
+  <soapenv:Body>
+    ${operationXml}
+  </soapenv:Body>
+</soapenv:Envelope>`;
+}
+
+async function postQadSoap(body, soapAction, delivery) {
+  const ebrResult = soapAction === 'ebr_resp' ? {
+    mensajeid: delivery.messageID,
+    codigomensaje: delivery.status,
+    mensajedetalle: delivery.messageDetail,
+  } : {};
+  writeMonitoringLog('qad_soap_attempt', {
+    ...delivery,
+    ...ebrResult,
+    soapAction,
+    url: QAD_SOAP_URL,
+    requestXml: redactSoap(body),
+  });
+
+  const response = await fetchWithTls(QAD_SOAP_URL, {
+    method: 'POST',
+    headers: {
+      'content-type': 'text/xml; charset=utf-8',
+      SOAPAction: soapAction,
+    },
+    body,
+  });
+  const responseText = await response.text();
+  const responseXml = redactSoap(responseText);
+  const hasSoapFault = /<(?:[A-Za-z0-9_-]+:)?Fault\b/i.test(responseText);
+  writeMonitoringLog('qad_soap_response', {
+    ...delivery,
+    ...ebrResult,
+    soapAction,
+    httpStatus: response.status,
+    result: response.ok && !hasSoapFault ? 'ok' : 'error',
+    responseXml,
+  });
+  if (!response.ok) {
+    throw new Error(`QAD SOAP respondió HTTP ${response.status}: ${responseXml.slice(0, 300)}`);
+  }
+  if (hasSoapFault) {
+    throw new Error(`QAD SOAP devolvió Fault: ${responseXml.slice(0, 500)}`);
+  }
+  return responseText;
+}
+
+async function authenticateQad(delivery) {
+  const responseText = await postQadSoap(
+    soapEnvelope(`
+      <urn:auth>
+        <urn:usuario>${xmlEscape(process.env.QAD_AUTH_USUARIO)}</urn:usuario>
+        <urn:password>${xmlEscape(process.env.QAD_AUTH_PASSWORD)}</urn:password>
+        <urn:dns>${xmlEscape(process.env.QAD_AUTH_DNS)}</urn:dns>
+        <urn:sistema>${xmlEscape(process.env.QAD_AUTH_SISTEMA)}</urn:sistema>
+        <urn:dominio>${xmlEscape(process.env.QAD_AUTH_DOMINIO)}</urn:dominio>
+      </urn:auth>`),
+    'auth',
+    delivery,
+  );
+
+  const tokenMatch = responseText.match(/<(?:[A-Za-z0-9_-]+:)?token\b[^>]*>([^<]+)<\/(?:[A-Za-z0-9_-]+:)?token>/i);
+  if (!tokenMatch?.[1]) throw new Error('QAD SOAP no devolvió token de autenticación');
+  return tokenMatch[1].trim();
+}
+
+function readText(node, name) {
+  const child = Array.from(node.childNodes || []).find(
+    (candidate) => candidate.nodeType === 1 && candidate.nodeName === name,
+  );
+  return child?.textContent?.trim() || '';
+}
+
+async function readRevisions() {
+  const xml = await fs.readFile(XML_PATH, 'utf8');
+  const document = create(xml);
+  const root = document.root();
+
+  return Array.from(root.node.childNodes || [])
+    .filter((node) => node.nodeType === 1 && node.nodeName === 'TemporaryRevision')
+    .map((node) => ({
+      messageID: readText(node, 'messageID'),
+      OT: readText(node, 'OT'),
+      status: readText(node, 'status'),
+      datetime: readText(node, 'datetime'),
+      messageDetail: readText(node, 'messageDetail'),
+      eventId: readText(node, 'eventId'),
+    }));
+}
+
+async function findWorkOrder(OT) {
+  const result = await pool.query(
+    `
+      SELECT TRIM(numof) AS numof, TRIM(etat) AS etat
+      FROM ${LIVE_SCHEMA}.xfp_ofentete
+      WHERE TRIM(numof) = $1
+      LIMIT 1
+    `,
+    [OT],
+  );
+  return result.rows[0] || null;
+}
+
+async function sendToQad(delivery) {
+  const token = await authenticateQad(delivery);
+  await postQadSoap(
+    soapEnvelope(`
+      <urn:ebr_resp>
+        <urn:token>${xmlEscape(token)}</urn:token>
+        <urn:dominio>${xmlEscape(process.env.QAD_AUTH_DOMINIO)}</urn:dominio>
+        <urn:sistema>${xmlEscape(process.env.QAD_AUTH_SISTEMA)}</urn:sistema>
+        <urn:mensajeid>${xmlEscape(delivery.messageID)}</urn:mensajeid>
+        <urn:codigomensaje>${xmlEscape(delivery.status)}</urn:codigomensaje>
+        <urn:mensajedetalle>${xmlEscape(delivery.messageDetail)}</urn:mensajedetalle>
+      </urn:ebr_resp>`),
+    'ebr_resp',
+    delivery,
+  );
+}
+
+async function deleteFromQadBuffer(revision) {
+  const response = await fetchWithTls(QAD_BUFFER_URL, {
+    method: 'DELETE',
+    headers: {
+      'content-type': 'application/json',
+      authorization: serviceAuthorization(),
+    },
+    body: JSON.stringify({ messageID: revision.messageID, OT: revision.OT, eventId: revision.eventId }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`QADBuffer respondió HTTP ${response.status} al eliminar`);
+  }
+}
+
+function describeMonitoringResult(revision, status) {
+  if (revision.status === status && revision.messageDetail) return revision.messageDetail;
+  switch (status) {
+    case '0200': return `${revision.OT} Cancelada con éxito`;
+    case '0201': return `${revision.OT} Previamente cancelada`;
+    case '0500': return `${revision.OT} No existe en EBR`;
+    case '0501': return `${revision.OT} Previamente finalizada en EBR`;
+    case '2200': return `${revision.OT} Previamente creada`;
+    case '2201': return `${revision.OT} Creada con exito`;
+    case '3000': return 'Timeout';
+    case '5000': return 'Cancelado por Pharma';
+    default: return `${revision.OT} / Código ${status}`;
+  }
+}
+
+async function notifyAndDelete(revision, status) {
+  const delivery = {
+    attemptId: require('node:crypto').randomUUID(),
+    messageID: revision.messageID,
+    OT: revision.OT,
+    ...(revision.eventId && { eventId: revision.eventId }),
+    status,
+    messageDetail: describeMonitoringResult(revision, status),
+  };
+  writeMonitoringLog('qad_attempt', delivery);
+  await sendToQad(delivery);
+  await deleteFromQadBuffer(revision);
+  writeMonitoringLog('qad_result', {
+    ...delivery,
+    result: 'sent_and_deleted',
+  });
+  console.log(`OT ${revision.OT}: notificada con estado ${status} y eliminada del XML.`);
+}
+
+async function processRevision(revision) {
+  writeMonitoringLog('revision_attempt', {
+    messageID: revision.messageID || null,
+    OT: revision.OT || null,
+    status: revision.status || null,
+  });
+  if (!revision.messageID || !revision.OT || !revision.datetime) {
+    console.error('TemporaryRevision inválida; se conserva en el XML:', revision);
+    return;
+  }
+
+  const key = revision.OT;
+  if (processing.has(key)) return;
+  processing.add(key);
+
+  try {
+    if (revision.status !== 'pending') {
+      await notifyAndDelete(revision, revision.status);
+      return;
+    }
+
+    const workOrder = await findWorkOrder(revision.OT);
+
+    if (workOrder?.etat === 'C') {
+      await notifyAndDelete(revision, '2201');
+      return;
+    }
+
+    if (workOrder?.etat === 'N') {
+      await notifyAndDelete(revision, '5000');
+      return;
+    }
+
+    const createdAt = Date.parse(revision.datetime);
+    if (!Number.isFinite(createdAt)) {
+      console.error(`Datetime inválido para ${revision.OT}; se conserva en el XML.`);
+      return;
+    }
+
+    if (Date.now() - createdAt >= PENDING_TIMEOUT_MS) {
+      await notifyAndDelete(revision, '3000');
+      return;
+    }
+
+    console.log(`OT ${revision.OT}: pending, aún no creada; se reintentará.`);
+  } catch (error) {
+    writeMonitoringLog('revision_result', {
+      messageID: revision.messageID,
+      OT: revision.OT,
+      status: revision.status,
+      result: 'error',
+      error: error.message,
+    });
+    console.error(`No se pudo procesar ${revision.OT}:`, error.message);
+  } finally {
+    processing.delete(key);
+  }
+}
+
+async function poll() {
+  try {
+    const revisions = await readRevisions();
+    await Promise.all(revisions.map(processRevision));
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      console.error(`No existe el XML configurado: ${XML_PATH}`);
+    } else {
+      console.error('No se pudo leer TemporaryRevision.xml:', error.message);
+    }
+  }
+
+  if (!stopped) setTimeout(poll, MONITOR_INTERVAL_MS);
+}
+
+async function listenForWorkOrderStates() {
+  let client;
+  try {
+    client = await pool.connect();
+    stateListener = client;
+    await new Promise((resolve, reject) => {
+      client.once('end', resolve);
+      client.once('error', reject);
+      client.on('notification', (event) => {
+        if (event.channel !== 'qad_ot_estado' || stopped) return;
+        void forwardWorkOrderState(event.payload);
+      });
+      client.query('LISTEN qad_ot_estado').then(() => {
+        writeMonitoringLog('work_order_state_listening');
+      }, reject);
+    });
+  } catch (error) {
+    if (!stopped) writeMonitoringLog('work_order_state_listener_error', { error: error.message });
+  } finally {
+    stateListener = null;
+    if (client) client.release(true);
+    if (!stopped) setTimeout(() => void listenForWorkOrderStates(), MONITOR_INTERVAL_MS);
+  }
+}
+
+async function forwardWorkOrderState(payload) {
+  let event;
+  try {
+    event = JSON.parse(payload);
+    const result = await fetchWithTls(new URL('work-order-state', QAD_BUFFER_URL).href, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: serviceAuthorization() },
+      body: JSON.stringify(event),
+      signal: AbortSignal.timeout(10_000),
+    });
+    const reply = await result.json();
+    writeMonitoringLog('work_order_state_buffer_result', {
+      eventId: event.eventId, OT: event.OT, httpStatus: result.status,
+      action: reply.action, error: result.ok ? undefined : reply.message,
+    });
+  } catch (error) {
+    writeMonitoringLog('work_order_state_buffer_error', {
+      eventId: event?.eventId, OT: event?.OT, error: error.message,
+    });
+  }
+}
+
+async function shutdown(signal) {
+  stopped = true;
+  console.log(`Recibido ${signal}; cerrando PharmaMonitoring.`);
+  if (stateListener) await stateListener.end().catch(() => {});
+  await pool.end();
+  process.exit(0);
+}
+
+process.on('SIGINT', () => void shutdown('SIGINT'));
+process.on('SIGTERM', () => void shutdown('SIGTERM'));
+
+console.log(`PharmaMonitoring iniciado.`);
+console.log(`XML observado: ${XML_PATH}`);
+console.log(`Intervalo: ${MONITOR_INTERVAL_MS} ms; timeout pending: ${PENDING_TIMEOUT_MS} ms`);
+void poll();
+if (process.env.QAD_OT_STATUS_LISTEN === 'true') void listenForWorkOrderStates();

@@ -1,0 +1,32 @@
+<service>
+	<id>pharmabuffer.exe</id>
+	<name>PharmaBuffer</name>
+	<description>API PharmaBuffer para administrar TemporaryRevision en XML.</description>
+	<executable>C:\Program Files\nodejs\node.exe</executable>
+	<argument>--harmony</argument>
+	<argument>C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\node-windows\lib\wrapper.js</argument>
+	<argument>--file</argument>
+	<argument>C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js</argument>
+	<argument>--scriptoptions=</argument>
+	<argument>--log</argument>
+	<argument>PharmaBuffer wrapper</argument>
+	<argument>--grow</argument>
+	<argument>0.25</argument>
+	<argument>--wait</argument>
+	<argument>1</argument>
+	<argument>--maxrestarts</argument>
+	<argument>3</argument>
+	<argument>--abortonerror</argument>
+	<argument>n</argument>
+	<argument>--stopparentfirst</argument>
+	<argument>undefined</argument>
+	<logmode>rotate</logmode>
+	<stoptimeout>30sec</stoptimeout>
+	<env name="PORT" value="3400"/>
+	<serviceaccount>
+		<domain>WIN-UFN2NBCO2SD</domain>
+		<user>LocalSystem</user>
+		<password></password>
+	</serviceaccount>
+	<workingdirectory>C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer</workingdirectory>
+</service>

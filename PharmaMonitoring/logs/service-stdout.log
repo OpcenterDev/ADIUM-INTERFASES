@@ -1,0 +1,974 @@
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT OT181595: notificada con estado 2503 y eliminada del XML.
+OT OT181590: notificada con estado 2503 y eliminada del XML.
+OT OT181596: notificada con estado 2503 y eliminada del XML.
+OT OT181588: notificada con estado 2503 y eliminada del XML.
+OT OT181595: notificada con estado 2503 y eliminada del XML.
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT OT181599: notificada con estado 2503 y eliminada del XML.
+OT OT181598: notificada con estado 2503 y eliminada del XML.
+OT OT181597: notificada con estado 2503 y eliminada del XML.
+OT OTtestint: notificada con estado 2503 y eliminada del XML.
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT AOTEST14: notificada con estado 2503 y eliminada del XML.
+OT AOTEST14: notificada con estado 2503 y eliminada del XML.
+OT AOTEST13: notificada con estado 2503 y eliminada del XML.
+OT AOTEST14A1: notificada con estado 2200 y eliminada del XML.
+OT AOTEST14A1: notificada con estado 2200 y eliminada del XML.
+OT AOTEST14A1: notificada con estado 2200 y eliminada del XML.
+OT OT181605: notificada con estado 2503 y eliminada del XML.
+OT OT181605: notificada con estado 2503 y eliminada del XML.
+OT OT181605: notificada con estado 2503 y eliminada del XML.
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT OT181605A1: notificada con estado 2200 y eliminada del XML.
+OT OT181605A1: notificada con estado 2200 y eliminada del XML.
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT AOTEST13B1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST13A1: notificada con estado 3000 y eliminada del XML.
+OT AOTEST14A1: notificada con estado 2201 y eliminada del XML.
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT AOTEST15A1: pending, aún no creada; se reintentará.
+OT AOTEST15A1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST15B1: pending, aún no creada; se reintentará.
+OT AOTEST15B1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST15C1: pending, aún no creada; se reintentará.
+OT AOTEST15C1: pending, aún no creada; se reintentará.
+OT AOTEST15C1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT TST201: notificada con estado 0500 y eliminada del XML.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST16A1: notificada con estado 2500 y eliminada del XML.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: pending, aún no creada; se reintentará.
+OT AOTEST14: notificada con estado 3000 y eliminada del XML.
+OT AOTEST14A1: notificada con estado 2200 y eliminada del XML.
+OT AOTEST14A1: notificada con estado 2200 y eliminada del XML.
+OT AOTEST14A1: notificada con estado 2200 y eliminada del XML.
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT AOTEST14A1: notificada con estado 2200 y eliminada del XML.
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT AOTEST14A1: notificada con estado 2200 y eliminada del XML.
+OT AOTEST14A1: notificada con estado 2200 y eliminada del XML.
+OT OT181606A1: pending, aún no creada; se reintentará.
+OT OT181606A1: notificada con estado 2201 y eliminada del XML.
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT OT181605B1: pending, aún no creada; se reintentará.
+OT OT181605B1: notificada con estado 2201 y eliminada del XML.
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT OT181609A1: pending, aún no creada; se reintentará.
+OT OT181609A1: notificada con estado 2201 y eliminada del XML.
+OT OT181606A2: pending, aún no creada; se reintentará.
+OT OT181606A2: notificada con estado 2201 y eliminada del XML.
+OT OT181608A1: pending, aún no creada; se reintentará.
+OT OT181608A1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST44A1: pending, aún no creada; se reintentará.
+OT AOTEST45A1: pending, aún no creada; se reintentará.
+OT AOTEST44A1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST45A1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST48A1: pending, aún no creada; se reintentará.
+OT AOTEST49A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST48A1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST49A1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: pending, aún no creada; se reintentará.
+OT AOTEST47A1: pending, aún no creada; se reintentará.
+OT AOTEST46A1: notificada con estado 3000 y eliminada del XML.
+OT AOTEST47A1: notificada con estado 3000 y eliminada del XML.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST49A1: notificada con estado 2200 y eliminada del XML.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: pending, aún no creada; se reintentará.
+OT AOTEST50A1: notificada con estado 3000 y eliminada del XML.
+OT AOTEST51A1: pending, aún no creada; se reintentará.
+OT AOTEST49A1: notificada con estado 2200 y eliminada del XML.
+OT AOTEST51A1: notificada con estado 2201 y eliminada del XML.
+OT OT181613A1: pending, aún no creada; se reintentará.
+OT OT181612A1: pending, aún no creada; se reintentará.
+OT OT181613A1: notificada con estado 2201 y eliminada del XML.
+OT OT181612A1: notificada con estado 2201 y eliminada del XML.
+OT OT181615A1: notificada con estado 2201 y eliminada del XML.
+OT OT181616A1: pending, aún no creada; se reintentará.
+OT OT181617A1: pending, aún no creada; se reintentará.
+OT OT181616A1: notificada con estado 2201 y eliminada del XML.
+OT OT181617A1: notificada con estado 2201 y eliminada del XML.
+OT OT181619A1: pending, aún no creada; se reintentará.
+OT OT181618A1: pending, aún no creada; se reintentará.
+OT OT181619A1: notificada con estado 2201 y eliminada del XML.
+OT OT181618A1: notificada con estado 2201 y eliminada del XML.
+OT OT181620A1: pending, aún no creada; se reintentará.
+OT OT181620A1: notificada con estado 2201 y eliminada del XML.
+OT OT181620A1: notificada con estado 2200 y eliminada del XML.
+OT OT181621A1: pending, aún no creada; se reintentará.
+OT OT181621A1: notificada con estado 2201 y eliminada del XML.
+OT OT181621A2: pending, aún no creada; se reintentará.
+OT OT181621A2: notificada con estado 2201 y eliminada del XML.
+OT OT181621A3: pending, aún no creada; se reintentará.
+OT OT181621A3: notificada con estado 2201 y eliminada del XML.
+OT OT181622: notificada con estado 2502 y eliminada del XML.
+OT OT181622: notificada con estado 2502 y eliminada del XML.
+OT AOTEST49A1: notificada con estado 2200 y eliminada del XML.
+OT AOTEST52: notificada con estado 2503 y eliminada del XML.
+OT AOTEST49A1: notificada con estado 2200 y eliminada del XML.
+OT AOTEST52A1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST52A2: pending, aún no creada; se reintentará.
+OT AOTEST49A1: notificada con estado 2200 y eliminada del XML.
+OT AOTEST52A2: notificada con estado 2201 y eliminada del XML.
+OT AOTEST52: notificada con estado 0501 y eliminada del XML.
+OT AOTEST49A1: notificada con estado 2200 y eliminada del XML.
+OT AOTEST52: notificada con estado 0501 y eliminada del XML.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: pending, aún no creada; se reintentará.
+OT AOTEST51: notificada con estado 3000 y eliminada del XML.
+OT OT181623A1: pending, aún no creada; se reintentará.
+OT OT181623A1: notificada con estado 2201 y eliminada del XML.
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT OT181623A1: notificada con estado 2200 y eliminada del XML.
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT OT181625A1: pending, aún no creada; se reintentará.
+OT OT181625A1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST53A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST53A1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+Recibido SIGINT; cerrando PharmaMonitoring.
+PharmaMonitoring iniciado.
+XML observado: C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\QADBuffer\TemporaryRevision.xml
+Intervalo: 5000 ms; timeout pending: 600000 ms
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: pending, aún no creada; se reintentará.
+OT AOTEST54A1: notificada con estado 2201 y eliminada del XML.
+OT AOTEST54A1: notificada con estado 2201 y eliminada del XML.
+OT OT181625A1: notificada con estado 2200 y eliminada del XML.
+OT OT181626A1: pending, aún no creada; se reintentará.
+OT OT181626A1: notificada con estado 2201 y eliminada del XML.
+OT OT181627A1: pending, aún no creada; se reintentará.
+OT OT181623A1: notificada con estado 2200 y eliminada del XML.
+OT OT181627A1: notificada con estado 2201 y eliminada del XML.
+OT OT181628A1: pending, aún no creada; se reintentará.
+OT OT181629A1: pending, aún no creada; se reintentará.
+OT OT181628A1: notificada con estado 2201 y eliminada del XML.
+OT OT181629A1: notificada con estado 2201 y eliminada del XML.
+OT OT181630: notificada con estado 2503 y eliminada del XML.
+OT OT181631A1: pending, aún no creada; se reintentará.
+OT OT181630A1: pending, aún no creada; se reintentará.
+OT OT181631: notificada con estado 2503 y eliminada del XML.
+OT OT181632: notificada con estado 2502 y eliminada del XML.
+OT OT181630A1: notificada con estado 2201 y eliminada del XML.
+OT OT181631A1: notificada con estado 2201 y eliminada del XML.
+OT OT181634A1: pending, aún no creada; se reintentará.
+OT OT181633: notificada con estado 2503 y eliminada del XML.
+OT OT181634A1: notificada con estado 2201 y eliminada del XML.
+OT OT181633: notificada con estado 2503 y eliminada del XML.
+OT OT181634A1: notificada con estado 2200 y eliminada del XML.
+OT OT181634: notificada con estado 2503 y eliminada del XML.
+OT AOTEST1112: notificada con estado 5000 y eliminada del XML.
+OT OT181635: notificada con estado 2502 y eliminada del XML.
+OT OT181636A1: pending, aún no creada; se reintentará.
+OT OT181636A1: notificada con estado 2201 y eliminada del XML.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: pending, aún no creada; se reintentará.
+OT OT181636: notificada con estado 3000 y eliminada del XML.
+OT AOTEST1112: notificada con estado 0500 y eliminada del XML.
+OT AOTEST1113: notificada con estado 2201 y eliminada del XML.

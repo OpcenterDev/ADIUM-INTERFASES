@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consola QAD EBR</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1420;--panel:#121e2e;--line:#29384e;--text:#edf4ff;--muted:#a8b8ce;--mint:#68e3c2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",sans-serif}
+main{max-width:1320px;margin:auto;padding:42px 28px}h1{font-size:38px;line-height:1.1;margin:0 0 22px;letter-spacing:-.04em}h2{font-size:17px;margin:0}label{display:grid;gap:6px;color:var(--muted);font-size:13px}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid var(--line);background:#0c1725;border-radius:8px;padding:9px 11px;min-width:0}
+textarea,pre{width:100%;font:13px/1.6 Consolas,monospace;tab-size:2}textarea{resize:vertical}button,select{cursor:pointer}button:hover{border-color:var(--mint)}:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.setup,.request-line,.bar,.actions,.tabs{display:flex;gap:9px;align-items:center}.setup{margin-bottom:15px;align-items:end}.setup label:first-child{flex:1}.request-line{margin-bottom:18px}.request-line input{flex:1}
+.auth{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}.auth legend{padding:0 6px;color:var(--muted)}.auth small{grid-column:1/-1}@media(max-width:560px){.auth{grid-template-columns:1fr}}
+.send{background:var(--mint);color:#09241e;border-color:transparent;font-weight:700;padding-inline:22px}.send:disabled{opacity:.55;cursor:wait}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.bar{justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+.tabs{margin:10px 0}.tabs button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}#body{min-height:330px}#headers{min-height:90px}pre{margin:0;min-height:330px;max-height:550px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#0c1725;border:1px solid var(--line);border-radius:8px;padding:12px}.muted{color:var(--muted)}#status.ok{color:var(--mint)}#status.bad,#error{color:#ffabac}#error{margin:0 0 12px}#error:empty{display:none}small{color:var(--muted)}
+@media(max-width:760px){main{padding:24px 14px}.grid{grid-template-columns:1fr}.setup{flex-wrap:wrap}.setup label:first-child{flex-basis:100%}.send{padding-inline:12px}}
+</style>
+<main>
+  <h1>Consola QAD EBR</h1>
+  <form id="request">
+    <div class="setup">
+      <label>URL base de PharmaService<input id="base" type="url" value="http://127.0.0.1:3000" spellcheck="false"></label>
+      <label>Solicitud de ejemplo<select id="preset">
+        <option value="create">Alta de OT</option><option value="cancel">Cancelar OT</option><option value="health">Consultar salud</option>
+      </select></label>
+      <button type="button" id="load">Cargar ejemplo</button>
+    </div>
+    <fieldset class="auth">
+      <legend>Autenticación automática de PharmaService</legend>
+      <label>Client ID<input id="clientId" value="postman-pharma" autocomplete="off" spellcheck="false"></label>
+      <label>Client secret<input id="clientSecret" type="password" autocomplete="off" spellcheck="false"></label>
+      <small>Para altas y cancelaciones en la URL base, la consola obtiene y aplica el token al enviar. Las credenciales quedan en esta pestaña.</small>
+    </fieldset>
+    <div class="request-line">
+      <select id="method" aria-label="Método HTTP"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select>
+      <input id="url" aria-label="URL de solicitud" type="url" required spellcheck="false">
+      <button class="send" id="send">Enviar</button>
+    </div>
+    <p id="error" role="alert"></p>
+    <div class="grid">
+      <section class="panel">
+        <div class="bar"><h2>Solicitud</h2><button type="button" id="format">Formatear JSON</button></div>
+        <label>Cuerpo JSON<textarea id="body" spellcheck="false"></textarea></label>
+        <label>Encabezados <small>Un encabezado por línea, con formato Nombre: valor</small><textarea id="headers" spellcheck="false"></textarea></label>
+      </section>
+      <section class="panel">
+        <div class="bar"><h2>Respuesta</h2><span id="status" role="status" class="muted">Sin enviar</span></div>
+        <div class="tabs">
+          <button type="button" data-view="body" aria-pressed="true">Cuerpo</button>
+          <button type="button" data-view="headers" aria-pressed="false">Encabezados</button>
+          <button type="button" id="copy" disabled>Copiar</button>
+        </div>
+        <pre id="output" tabindex="0">La respuesta aparecerá aquí.</pre>
+        <small id="details"></small>
+      </section>
+    </div>
+  </form>
+</main>
+<script>
+const byId = name => document.getElementById(name);
+const controls = Object.fromEntries(['request','base','clientId','clientSecret','preset','load','method','url','send','error','format','body','headers','status','output','copy','details'].map(name => [name, byId(name)]));
+const pretty = value => JSON.stringify(value, null, 2);
+const values = entries => Object.entries(entries).map(([valuename, filler]) => ({ valuename, filler }));
+const examples = {
+  create: ['POST','/api/imports',{
+    messageID:'QAD-CREATE-008',trtype:'WO',description:'Alta desde consola',
+    entities:[
+      {entitytype:'WO_H_CREATE_MODIFY',values:values({WOH_NUMBER:'OT008',WOH_PRODUCTCODE:'ITEM1',WOH_BATCHCODE:'BATCH16',WOH_LAUNCHEDQUANTITY:'20',WOH_REFERENCECODE:'P6',WOH_UNIT:'kg',CODIGO_FO:'FO001'})},
+      {entitytype:'WO_C_CREATE_MODIFY',values:values({WOC_NUMBER:'OT008',WOC_COMMENT:'Alta de prueba',WOC_COMMENTNUMBER:'1'})}
+    ]
+  }],
+  cancel: ['POST','/api/work-orders/cancel',{messageID:'QAD-CANCEL-047',workOrderNumber:'OT047',description:'Cancelación desde consola'}],
+  health: ['GET','/health']
+};
+let tokens = {};
+let response = null;
+let view = 'body';
+function loadExample() {
+  controls.error.textContent = '';
+  try {
+    const [method, path, sample] = examples[controls.preset.value];
+    controls.url.value = new URL(path, controls.base.value).href;
+    controls.method.value = method;
+    const body = sample ? structuredClone(sample) : null;
+    controls.body.value = body ? pretty(body) : '';
+    const headers = body ? ['Content-Type: application/json'] : [];
+    controls.headers.value = headers.join('\n');
+  } catch { controls.error.textContent = 'Ingresá una URL base válida.'; }
+}
+function render() {
+  if (!response) { controls.output.textContent = 'La respuesta aparecerá aquí.'; return; }
+  if (view === 'headers') {
+    controls.output.textContent = Object.entries(response.headers).map(([key, value]) => key + ': ' + value).join('\n') || 'Sin encabezados.';
+    return;
+  }
+  let body = response.body;
+  try { body = pretty(JSON.parse(body)); } catch {}
+  controls.output.textContent = body;
+}
+function readHeaders() {
+  const headers = new Headers();
+  for (const line of controls.headers.value.split('\n')) {
+    if (!line.trim()) continue;
+    const colon = line.indexOf(':');
+    if (colon < 1) throw new Error('Revisá el formato de los encabezados.');
+    headers.append(line.slice(0,colon).trim(),line.slice(colon+1).trim());
+  }
+  return Object.fromEntries(headers);
+}
+function sendThroughConsole(request) {
+  return fetch('/request', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(request)
+  }).then(async gateway => {
+    const result = await gateway.json();
+    if (!gateway.ok) throw new Error(result.error);
+    return result;
+  });
+}
+
+function isProtectedRequest(request) {
+  const base = new URL(controls.base.value);
+  const url = new URL(request.url);
+  return request.method === 'POST' && url.origin === base.origin &&
+    ['/api/imports', '/api/work-orders/cancel'].includes(url.pathname.replace(/\/+$/, ''));
+}
+
+function readCredentials() {
+  const clientId = controls.clientId.value.trim();
+  const clientSecret = controls.clientSecret.value;
+  if (!clientId || !clientSecret) throw new Error('Completá el Client ID y el secreto para autenticarte.');
+  return { clientId, clientSecret };
+}
+
+async function authenticate(base, credentials) {
+  const { clientId, clientSecret } = credentials;
+  if (tokens.origin === base.origin && tokens.clientId === clientId && Date.now() < tokens.expiresAt) {
+    return tokens.access_token;
+  }
+  controls.status.textContent = 'Autenticando…';
+  const result = await sendThroughConsole({
+    method: 'POST', url: new URL('/oauth/token', base).href,
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ grant_type: 'client_credentials', client_id: clientId, client_secret: clientSecret })
+  });
+  let data;
+  try { data = JSON.parse(result.body); } catch {}
+  if (result.status < 200 || result.status >= 300 || typeof data?.access_token !== 'string' || !data.access_token) {
+    throw new Error('Falló la autenticación (HTTP ' + result.status + ')' + (data?.error ? '. ' + data.error : '.'));
+  }
+  const ttl = Number(data.expires_in) || 0;
+  tokens = { access_token: data.access_token, origin: base.origin, clientId,
+    expiresAt: Date.now() + Math.max(0, ttl - 15) * 1000 };
+  return data.access_token;
+}
+
+async function executeRequest(request) {
+  if (!isProtectedRequest(request) || request.headers.authorization) return sendThroughConsole(request);
+
+  const base = new URL(controls.base.value);
+  const credentials = readCredentials();
+  const sendAuthorized = async () => {
+    const accessToken = await authenticate(base, credentials);
+    controls.status.textContent = 'Enviando…';
+    return sendThroughConsole({ ...request,
+      headers: { ...request.headers, authorization: 'Bearer ' + accessToken } });
+  };
+
+  let result = await sendAuthorized();
+  if (result.status === 401) {
+    let error;
+    try { error = JSON.parse(result.body).error; } catch {}
+    if (error === 'Access token inválido o vencido') {
+      tokens = {};
+      result = await sendAuthorized();
+    }
+  }
+  return result;
+}
+
+for (const input of [controls.clientId, controls.clientSecret, controls.base]) {
+  input.addEventListener('input', () => { tokens = {}; });
+}
+
+controls.load.addEventListener('click',loadExample);
+controls.preset.addEventListener('change',loadExample);
+controls.format.addEventListener('click',() => {
+  controls.error.textContent = '';
+  if (!controls.body.value.trim()) return;
+  try { controls.body.value = pretty(JSON.parse(controls.body.value)); }
+  catch (error) { controls.error.textContent = 'JSON inválido. ' + error.message; }
+});
+document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
+  view = button.dataset.view;
+  document.querySelectorAll('[data-view]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+  render();
+}));
+controls.copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(controls.output.textContent);
+    controls.copy.textContent = 'Copiado';
+    setTimeout(() => { controls.copy.textContent = 'Copiar'; }, 1200);
+  } catch { controls.error.textContent = 'No se pudo copiar la respuesta.'; }
+});
+controls.request.addEventListener('submit', async event => {
+  event.preventDefault();
+  controls.error.textContent = '';
+  const method = controls.method.value;
+  const body = ['GET','HEAD'].includes(method) ? '' : controls.body.value.trim();
+  let headers;
+  try {
+    if (body) JSON.parse(body);
+    headers = readHeaders();
+  } catch (error) { controls.error.textContent = error.message; return; }
+  response = null;
+  controls.send.disabled = true;
+  controls.copy.disabled = true;
+  controls.status.textContent = 'Enviando…';
+  controls.status.className = 'muted';
+  controls.details.textContent = '';
+  controls.output.textContent = 'Esperando respuesta…';
+  try {
+    const result = await executeRequest({ method, url: controls.url.value, headers, body });
+    response = result;
+    controls.status.textContent = [result.status,result.statusText].filter(Boolean).join(' ');
+    controls.status.className = result.status >= 400 ? 'bad' : 'ok';
+    controls.details.textContent = result.milliseconds + ' ms · ' + result.bytes + ' bytes' + (result.truncated ? ' · Vista truncada a 1 MB' : '');
+    render();
+    controls.copy.disabled = false;
+  } catch (error) {
+    controls.status.textContent = 'Error de envío';
+    controls.status.className = 'bad';
+    controls.output.textContent = error.message;
+  } finally { controls.send.disabled = false; }
+});
+loadExample();
+</script>
+</html>
+

@@ -1,0 +1,520 @@
+◇ injected env (29) from .env
+Error al crear importación: Error: The server does not support SSL connections
+    at C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1807:14
+Error al crear importación: Error: The server does not support SSL connections
+    at C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1807:14
+Error al crear importación: Error: The server does not support SSL connections
+    at C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1807:14
+◇ injected env (29) from .env
+Error al crear importación: Error: The server does not support SSL connections
+    at C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1821:14
+◇ injected env (29) from .env
+Error al crear importación: Error: The server does not support SSL connections
+    at C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1821:14
+Error al crear importación: Error: The server does not support SSL connections
+    at C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1821:14
+◇ injected env (30) from .env
+◇ injected env (30) from .env
+Error al crear importación: Error: WOH_LAUNCHEDQUANTITY debe ser numérica para convertirla
+    at invalid (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:138:17)
+    at convertQuantityForPharma (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:533:11)
+    at prepareWorkOrderCreate (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:790:29)
+    at C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1843:30
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  status: 400
+}
+◇ injected env (30) from .env
+◇ injected env (30) from .env
+Error al crear importación: Error: No se encontraron órdenes cancelables para TST201
+    at C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1835:23
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  status: 404
+}
+Error al crear importación: Error: SKU NO EXISTE
+    at validateWorkOrderSku (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1072:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1858:5 {
+  status: 400
+}
+◇ injected env (30) from .env
+Error al crear importación: Error: No se puede cancelar una OT finalizada (estado E): 221138
+    at finalizedWorkOrderError (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:431:17)
+    at findWorkOrdersToCancel (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:457:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1873:26 {
+  status: 409,
+  notificationCode: '0501'
+}
+◇ injected env (30) from .env
+Error al crear importación: Error: SKU NO EXISTE
+    at validateWorkOrderSku (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:748:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1362:5 {
+  status: 400
+}
+No se pudo enviar la notificación de OT: Servicio de notificaciones respondió HTTP 400
+No se pudo enviar la notificación de OT: Servicio de notificaciones respondió HTTP 400
+No se pudo enviar la notificación de OT: Servicio de notificaciones respondió HTTP 400
+Error al crear importación: Error: FO NO EXISTE
+    at validateWorkOrderFormula (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:785:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1364:5 {
+  status: 400
+}
+Error al crear importación: Error: FO NO EXISTE
+    at validateWorkOrderFormula (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:785:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1364:5 {
+  status: 400
+}
+Error al crear importación: Error: FO NO EXISTE
+    at validateWorkOrderFormula (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:785:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1364:5 {
+  status: 400
+}
+Error al crear importación: Error: FO Existe pero no es valido
+    at validateWorkOrderFormula (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:792:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1364:5 {
+  status: 400
+}
+Error al crear importación: Error: FO Existe pero no es valido
+    at validateWorkOrderFormula (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:792:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1364:5 {
+  status: 400
+}
+◇ injected env (30) from .env
+◇ injected env (30) from .env
+◇ injected env (30) from .env
+Error al crear importación: Error: SKU Existe pero no es valido
+    at validateWorkOrderSku (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:760:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1361:7 {
+  status: 400
+}
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:206
+  const value = entities
+        ^
+
+SyntaxError: Identifier 'value' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+◇ injected env (30) from .env
+◇ injected env (30) from .env
+Error al crear importación: Error: FO NO EXISTE
+    at validateWorkOrderFormula (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:861:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1428:7 {
+  status: 400
+}
+Error al crear importación: Error: FO NO EXISTE
+    at validateWorkOrderFormula (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:861:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1428:7 {
+  status: 400
+}
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:773
+  const base = fields.number.trim().slice(0, 8);
+        ^
+
+SyntaxError: Identifier 'base' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:773
+  const base = fields.number.trim().slice(0, 8);
+        ^
+
+SyntaxError: Identifier 'base' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:773
+  const base = fields.number.trim().slice(0, 8);
+        ^
+
+SyntaxError: Identifier 'base' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:773
+  const base = fields.number.trim().slice(0, 8);
+        ^
+
+SyntaxError: Identifier 'base' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:773
+  const base = fields.number.trim().slice(0, 8);
+        ^
+
+SyntaxError: Identifier 'base' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:773
+  const base = fields.number.trim().slice(0, 8);
+        ^
+
+SyntaxError: Identifier 'base' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:773
+  const base = fields.number.trim().slice(0, 8);
+        ^
+
+SyntaxError: Identifier 'base' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:773
+  const base = fields.number.trim().slice(0, 8);
+        ^
+
+SyntaxError: Identifier 'base' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:773
+  const base = fields.number.trim().slice(0, 8);
+        ^
+
+SyntaxError: Identifier 'base' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:773
+  const base = fields.number.trim().slice(0, 8);
+        ^
+
+SyntaxError: Identifier 'base' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:773
+  const base = fields.number.trim().slice(0, 8);
+        ^
+
+SyntaxError: Identifier 'base' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1900:18)
+    at Module._compile (node:internal/modules/cjs/loader:1942:20)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.1
+◇ injected env (30) from .env
+Error al crear importación: Error: No se puede cancelar una OT finalizada (estado E): AOTEST52A2
+    at finalizedWorkOrderError (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:474:17)
+    at findActiveWorkOrders (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:703:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async prepareWorkOrderCreate (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:757:18)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1439:24 {
+  status: 409,
+  notificationCode: '0501'
+}
+Error al crear importación: Error: No se puede cancelar una OT finalizada (estado E): AOTEST52A2
+    at finalizedWorkOrderError (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:474:17)
+    at findWorkOrdersToCancel (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:500:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1421:26 {
+  status: 409,
+  notificationCode: '0501'
+}
+◇ injected env (30) from .env
+◇ injected env (30) from .env
+◇ injected env (30) from .env
+Error al crear importación: Error: FO NO EXISTE
+    at validateWorkOrderFormula (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:874:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1441:7 {
+  status: 400
+}
+Error al crear importación: Error: FO NO EXISTE
+    at validateWorkOrderFormula (C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:874:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1441:7 {
+  status: 400
+}
+Error al crear importación: Error: No se encontraron órdenes cancelables para AOTEST1112
+    at C:\ProgramData\SIEMENS\SimaticIT\Unified\Engineering\Packages\CustomServices\PharmaService\server.js:1428:23
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  status: 404
+}

@@ -1,0 +1,114 @@
+2026-11-25 08:49:12 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js" --scriptoptions= --log "PharmaBuffer wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-25 08:49:12 - Started 85276
+2026-11-25 09:03:26 - Stopping pharmabuffer.exe
+2026-11-25 09:03:26 - ProcessKill 85276
+2026-11-25 09:03:26 - Found child process: 37512 Name: conhost.exe
+2026-11-25 09:03:26 - Found child process: 72612 Name: node.exe
+2026-11-25 09:03:26 - Stopping process 37512
+2026-11-25 09:03:26 - Send SIGINT 37512
+2026-11-25 09:03:26 - SIGINT to 37512 failed - Killing as fallback
+2026-11-25 09:03:26 - Stopping process 72612
+2026-11-25 09:03:26 - Send SIGINT 72612
+2026-11-25 09:03:26 - SIGINT to 72612 failed - Killing as fallback
+2026-11-25 09:03:26 - Stopping process 85276
+2026-11-25 09:03:26 - Send SIGINT 85276
+2026-11-25 09:03:26 - SIGINT to 85276 failed - Killing as fallback
+2026-11-25 09:03:26 - Finished pharmabuffer.exe
+2026-11-25 10:10:58 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js" --scriptoptions= --log "PharmaBuffer wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-25 10:10:58 - Started 39740
+2026-11-25 10:35:25 - Stopping pharmabuffer.exe
+2026-11-25 10:35:25 - ProcessKill 39740
+2026-11-25 10:35:25 - Found child process: 90368 Name: conhost.exe
+2026-11-25 10:35:25 - Found child process: 24780 Name: node.exe
+2026-11-25 10:35:25 - Stopping process 90368
+2026-11-25 10:35:25 - Send SIGINT 90368
+2026-11-25 10:35:25 - SIGINT to 90368 failed - Killing as fallback
+2026-11-25 10:35:25 - Stopping process 24780
+2026-11-25 10:35:25 - Send SIGINT 24780
+2026-11-25 10:35:25 - SIGINT to 24780 failed - Killing as fallback
+2026-11-25 10:35:25 - Stopping process 39740
+2026-11-25 10:35:25 - Send SIGINT 39740
+2026-11-25 10:35:25 - SIGINT to 39740 failed - Killing as fallback
+2026-11-25 10:35:25 - Finished pharmabuffer.exe
+2026-11-25 10:35:26 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js" --scriptoptions= --log "PharmaBuffer wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-25 10:35:26 - Started 69652
+2026-11-25 11:45:09 - Stopping pharmabuffer.exe
+2026-11-25 11:45:09 - ProcessKill 69652
+2026-11-25 11:45:09 - Found child process: 77040 Name: conhost.exe
+2026-11-25 11:45:09 - Found child process: 85992 Name: node.exe
+2026-11-25 11:45:09 - Stopping process 77040
+2026-11-25 11:45:09 - Send SIGINT 77040
+2026-11-25 11:45:09 - SIGINT to 77040 failed - Killing as fallback
+2026-11-25 11:45:09 - Stopping process 85992
+2026-11-25 11:45:09 - Send SIGINT 85992
+2026-11-25 11:45:09 - SIGINT to 85992 failed - Killing as fallback
+2026-11-25 11:45:09 - Stopping process 69652
+2026-11-25 11:45:09 - Send SIGINT 69652
+2026-11-25 11:45:09 - SIGINT to 69652 failed - Killing as fallback
+2026-11-25 11:45:09 - Finished pharmabuffer.exe
+2026-11-25 11:45:30 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js" --scriptoptions= --log "PharmaBuffer wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-25 11:45:30 - Started 57224
+2026-11-26 04:31:32 - Stopping pharmabuffer.exe
+2026-11-26 04:31:32 - ProcessKill 57224
+2026-11-26 04:31:32 - Found child process: 53048 Name: conhost.exe
+2026-11-26 04:31:32 - Found child process: 59920 Name: node.exe
+2026-11-26 04:31:32 - Stopping process 53048
+2026-11-26 04:31:32 - Send SIGINT 53048
+2026-11-26 04:31:32 - SIGINT to 53048 failed - Killing as fallback
+2026-11-26 04:31:32 - Stopping process 59920
+2026-11-26 04:31:32 - Send SIGINT 59920
+2026-11-26 04:31:32 - SIGINT to 59920 failed - Killing as fallback
+2026-11-26 04:31:32 - Stopping process 57224
+2026-11-26 04:31:32 - Send SIGINT 57224
+2026-11-26 04:31:32 - SIGINT to 57224 failed - Killing as fallback
+2026-11-26 04:31:32 - Finished pharmabuffer.exe
+2026-11-26 04:31:37 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js" --scriptoptions= --log "PharmaBuffer wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-26 04:31:37 - Started 9844
+2026-11-26 04:42:10 - Stopping pharmabuffer.exe
+2026-11-26 04:42:10 - ProcessKill 9844
+2026-11-26 04:42:10 - Found child process: 78892 Name: conhost.exe
+2026-11-26 04:42:10 - Found child process: 52420 Name: node.exe
+2026-11-26 04:42:11 - Stopping process 78892
+2026-11-26 04:42:11 - Send SIGINT 78892
+2026-11-26 04:42:11 - SIGINT to 78892 failed - Killing as fallback
+2026-11-26 04:42:11 - Stopping process 52420
+2026-11-26 04:42:11 - Send SIGINT 52420
+2026-11-26 04:42:11 - SIGINT to 52420 failed - Killing as fallback
+2026-11-26 04:42:11 - Stopping process 9844
+2026-11-26 04:42:11 - Send SIGINT 9844
+2026-11-26 04:42:11 - SIGINT to 9844 failed - Killing as fallback
+2026-11-26 04:42:11 - Finished pharmabuffer.exe
+2026-11-26 04:42:16 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js" --scriptoptions= --log "PharmaBuffer wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-26 04:42:16 - Started 92040
+2026-11-26 04:46:01 - Stopping pharmabuffer.exe
+2026-11-26 04:46:01 - ProcessKill 92040
+2026-11-26 04:46:01 - Found child process: 17356 Name: conhost.exe
+2026-11-26 04:46:01 - Found child process: 57568 Name: node.exe
+2026-11-26 04:46:01 - Stopping process 17356
+2026-11-26 04:46:01 - Send SIGINT 17356
+2026-11-26 04:46:01 - SIGINT to 17356 failed - Killing as fallback
+2026-11-26 04:46:01 - Stopping process 57568
+2026-11-26 04:46:01 - Send SIGINT 57568
+2026-11-26 04:46:01 - SIGINT to 57568 failed - Killing as fallback
+2026-11-26 04:46:01 - Stopping process 92040
+2026-11-26 04:46:01 - Send SIGINT 92040
+2026-11-26 04:46:01 - SIGINT to 92040 failed - Killing as fallback
+2026-11-26 04:46:01 - Finished pharmabuffer.exe
+2026-11-26 04:46:06 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js" --scriptoptions= --log "PharmaBuffer wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-26 04:46:06 - Started 57608
+2026-11-26 04:46:35 - Stopping pharmabuffer.exe
+2026-11-26 04:46:35 - ProcessKill 57608
+2026-11-26 04:46:35 - Found child process: 19584 Name: conhost.exe
+2026-11-26 04:46:35 - Found child process: 89372 Name: node.exe
+2026-11-26 04:46:35 - Stopping process 19584
+2026-11-26 04:46:35 - Send SIGINT 19584
+2026-11-26 04:46:35 - SIGINT to 19584 failed - Killing as fallback
+2026-11-26 04:46:35 - Stopping process 89372
+2026-11-26 04:46:35 - Send SIGINT 89372
+2026-11-26 04:46:35 - SIGINT to 89372 failed - Killing as fallback
+2026-11-26 04:46:35 - Stopping process 57608
+2026-11-26 04:46:35 - Send SIGINT 57608
+2026-11-26 04:46:35 - SIGINT to 57608 failed - Killing as fallback
+2026-11-26 04:46:35 - Finished pharmabuffer.exe
+2026-11-26 04:46:35 - Starting C:\Program Files\nodejs\node.exe  --harmony "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\node_modules\node-windows\lib\wrapper.js" --file "C:\Program Files\Siemens\SimaticIT\Unified\CustomServices\QADBuffer\server.js" --scriptoptions= --log "PharmaBuffer wrapper" --grow 0.25 --wait 1 --maxrestarts 3 --abortonerror n --stopparentfirst undefined
+2026-11-26 04:46:35 - Started 27048
