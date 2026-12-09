@@ -1,0 +1,300 @@
+require('dotenv').config({ path: require('node:path').join(__dirname, '.env') });
+
+const express = require('express');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const jwt = require('jsonwebtoken');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const { create } = require('xmlbuilder2');
+const { createServer } = require('./tls');
+
+const app = express();
+const PORT = Number(process.env.PORT) || 3400;
+const BIND_HOST = process.env.BIND_HOST || '127.0.0.1';
+const XML_PATH = path.join(__dirname, 'TemporaryRevision.xml');
+const MESSAGE_IDS_PATH = path.join(__dirname, 'WorkOrderMessageIds.json');
+const STATE_CODES = JSON.parse(process.env.QAD_OT_STATE_CODES || '{}');
+if (!STATE_CODES || typeof STATE_CODES !== 'object' || Array.isArray(STATE_CODES) ||
+    Object.values(STATE_CODES).some((entry) => !entry || typeof entry.code !== 'string' ||
+      !/^2\d{3}$/.test(entry.code) || ['2200','2201','2500','2501','2502','2503','2504','2505'].includes(entry.code) ||
+      typeof entry.description !== 'string' || !entry.description.trim())) {
+  throw new Error('QAD_OT_STATE_CODES debe definir códigos 2000 libres y su descripción.');
+}
+const SERVICE_CLIENT_ID = process.env.SERVICE_CLIENT_ID || '';
+const SERVICE_CLIENT_SECRET = process.env.SERVICE_CLIENT_SECRET || '';
+const SERVICE_JWT_ISSUER = process.env.SERVICE_JWT_ISSUER || 'pharma-integration';
+const SERVICE_JWT_AUDIENCE = process.env.SERVICE_JWT_AUDIENCE || 'pharma-services';
+
+if (!SERVICE_CLIENT_ID || Buffer.byteLength(SERVICE_CLIENT_SECRET) < 32) {
+  throw new Error('Faltan SERVICE_CLIENT_ID o SERVICE_CLIENT_SECRET en el entorno');
+}
+
+app.disable('x-powered-by');
+app.use(helmet({ contentSecurityPolicy: false }));
+app.use(rateLimit({
+  windowMs: 60 * 1000,
+  limit: 120,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  handler: (_req, res) => res.status(429).json({ ok: false, message: 'Demasiadas solicitudes.' }),
+}));
+app.use(express.json({ limit: '64kb', strict: true }));
+
+function requireServiceJwt(req, res, next) {
+  const authorization = req.get('authorization') || '';
+  const [scheme, token] = authorization.split(' ');
+
+  if (scheme !== 'Bearer' || !token) {
+    return res.status(401).json({ ok: false, message: 'Falta el token de servicio.' });
+  }
+
+  try {
+    const payload = jwt.verify(token, SERVICE_CLIENT_SECRET, {
+      algorithms: ['HS256'],
+      issuer: SERVICE_JWT_ISSUER,
+      audience: SERVICE_JWT_AUDIENCE,
+    });
+
+    if (payload.client_id !== SERVICE_CLIENT_ID) {
+      return res.status(403).json({ ok: false, message: 'Client ID de servicio inválido.' });
+    }
+    return next();
+  } catch (error) {
+    return res.status(401).json({ ok: false, message: 'Token de servicio inválido o expirado.' });
+  }
+}
+
+// Serializa las operaciones para evitar perder cambios si llegan dos requests
+// al mismo tiempo.
+let xmlOperation = Promise.resolve();
+
+function withXmlLock(operation) {
+  const result = xmlOperation.then(operation);
+  xmlOperation = result.catch(() => undefined);
+  return result;
+}
+
+function requiredString(value, field) {
+  if (typeof value !== 'string' || value.trim() === '') {
+    const error = new Error(`El campo '${field}' es obligatorio y debe ser texto.`);
+    error.statusCode = 400;
+    throw error;
+  }
+  return value.trim();
+}
+
+function readValue(node, name) {
+  const value = node?.[name];
+  return typeof value === 'string' ? value : value == null ? '' : String(value);
+}
+
+async function readTemporaryRevisions() {
+  let xml;
+  try {
+    xml = await fs.readFile(XML_PATH, 'utf8');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    xml = '<?xml version="1.0" encoding="UTF-8"?><TemporaryRevisions/>';
+  }
+
+  const document = create(xml);
+  const root = document.root();
+  const revisionNodes = Array.from(root.node.childNodes || [])
+    .filter((node) => node.nodeName === 'TemporaryRevision');
+
+  return {
+    document,
+    root,
+    revisions: revisionNodes.map((node) => {
+      const children = {};
+      for (const child of node.childNodes || []) {
+        if (child.nodeType === 1) children[child.nodeName] = child.textContent || '';
+      }
+      return { node, data: children };
+    }),
+  };
+}
+
+async function writeTemporaryRevisions(document) {
+  const temporaryPath = `${XML_PATH}.tmp`;
+  await fs.writeFile(temporaryPath, document.end({ prettyPrint: true }), 'utf8');
+  await fs.rename(temporaryPath, XML_PATH);
+}
+
+async function readWorkOrderMessageIds() {
+  try {
+    return new Map(Object.entries(JSON.parse(await fs.readFile(MESSAGE_IDS_PATH, 'utf8'))));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return new Map();
+  }
+}
+
+async function rememberWorkOrderMessageId(body, revision) {
+  if (revision.status !== 'pending' || typeof body.qadWorkOrderNumber !== 'string') return;
+  const qadWorkOrderNumber = requiredString(body.qadWorkOrderNumber, 'qadWorkOrderNumber');
+  if (qadWorkOrderNumber.length > 8 || !revision.OT.startsWith(qadWorkOrderNumber)) {
+    const error = new Error('La OT de QAD debe tener hasta ocho caracteres y coincidir con la base de EBR.');
+    error.statusCode = 400;
+    throw error;
+  }
+  const mappings = await readWorkOrderMessageIds();
+  if (mappings.has(revision.OT)) return;
+  mappings.set(revision.OT, { messageID: revision.messageID, qadWorkOrderNumber });
+  const temp = MESSAGE_IDS_PATH + '.tmp';
+  await fs.writeFile(temp, JSON.stringify(Object.fromEntries(mappings), null, 2), 'utf8');
+  await fs.rename(temp, MESSAGE_IDS_PATH);
+}
+
+function appendRevision(root, revision) {
+  const element = root.ele('TemporaryRevision');
+  element.ele('messageID').txt(revision.messageID).up();
+  element.ele('OT').txt(revision.OT).up();
+  element.ele('status').txt(revision.status).up();
+  element.ele('datetime').txt(revision.datetime).up();
+  element.ele('messageDetail').txt(revision.messageDetail).up();
+  if (revision.eventId) element.ele('eventId').txt(revision.eventId).up();
+  if (revision.qadBatchCode) element.ele('qadBatchCode').txt(revision.qadBatchCode).up();
+  if (revision.ebrBatchCode) element.ele('ebrBatchCode').txt(revision.ebrBatchCode).up();
+  element.up();
+}
+
+function getRevisionData(body) {
+  const batch = body.qadBatchCode !== undefined || body.ebrBatchCode !== undefined
+    ? {
+        qadBatchCode: requiredString(body.qadBatchCode, 'qadBatchCode'),
+        ebrBatchCode: requiredString(body.ebrBatchCode, 'ebrBatchCode'),
+      }
+    : {};
+  return {
+    ...batch,
+    messageID: requiredString(body.messageID, 'messageID'),
+    OT: requiredString(body.OT, 'OT'),
+    status: typeof body.status === 'string' ? body.status : '',
+    messageDetail: typeof body.messageDetail === 'string' ? body.messageDetail : '',
+    datetime: requiredString(String(body.datetime ?? ''), 'datetime'),
+  };
+}
+
+app.post('/temporary-revision', requireServiceJwt, async (req, res, next) => {
+  try {
+    const revision = getRevisionData(req.body || {});
+
+    const result = await withXmlLock(async () => {
+      await rememberWorkOrderMessageId(req.body, revision);
+      const { document, root, revisions } = await readTemporaryRevisions();
+      const existing = revisions.find(({ data }) =>
+        !data.eventId && data.messageID === revision.messageID && data.OT === revision.OT,
+      );
+
+      if (existing) {
+        for (const field of ['messageID', 'OT', 'status', 'datetime', 'messageDetail', 'qadBatchCode', 'ebrBatchCode']) {
+          if (revision[field] === undefined) continue;
+          const fieldNode = Array.from(existing.node.childNodes || []).find(
+            (child) => child.nodeType === 1 && child.nodeName === field,
+          );
+          if (fieldNode) fieldNode.textContent = revision[field];
+          else existing.node.appendChild(create().ele(field).txt(revision[field]).node);
+        }
+        await writeTemporaryRevisions(document);
+        return { action: 'updated', revision };
+      }
+
+      appendRevision(root, revision);
+      await writeTemporaryRevisions(document);
+      return { action: 'created', revision };
+    });
+
+    res.status(result.action === 'created' ? 201 : 200).json({ ok: true, ...result });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/work-order-state', requireServiceJwt, async (req, res, next) => {
+  try {
+    const body = req.body || {};
+    const OT = requiredString(body.OT, 'OT');
+    const previous = typeof body.previousState === 'string' ? body.previousState.trim() : '';
+    const state = requiredString(body.state, 'state');
+    const eventId = requiredString(body.eventId, 'eventId');
+    const datetime = requiredString(body.datetime, 'datetime');
+    const transition = previous + '->' + state;
+    const mapping = Object.hasOwn(STATE_CODES, transition) ? STATE_CODES[transition] : null;
+    if (previous === state || !mapping) {
+      return res.status(200).json({ ok: true, action: 'ignored', transition });
+    }
+
+    const result = await withXmlLock(async () => {
+      const { document, root, revisions } = await readTemporaryRevisions();
+      if (revisions.some(({ data }) => data.eventId === eventId)) return 'duplicate';
+      const original = (await readWorkOrderMessageIds()).get(OT);
+      if (!original) return 'unmapped';
+      appendRevision(root, {
+        eventId, OT, messageID: original.messageID, status: mapping.code, datetime,
+        messageDetail: original.qadWorkOrderNumber + ' / ' + mapping.description,
+      });
+      await writeTemporaryRevisions(document);
+      return 'created';
+    });
+
+    if (result === 'unmapped') {
+      return res.status(404).json({ ok: false, message: 'No existe el messageID original para la OT ' + OT });
+    }
+    return res.status(result === 'created' ? 201 : 200).json({ ok: true, action: result });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+app.delete('/temporary-revision', requireServiceJwt, async (req, res, next) => {
+  try {
+    const messageID = requiredString(req.body?.messageID, 'messageID');
+    const OT = requiredString(req.body?.OT, 'OT');
+    const eventId = req.body?.eventId || '';
+
+    const result = await withXmlLock(async () => {
+      const { document, revisions } = await readTemporaryRevisions();
+      const matches = revisions.filter(({ data }) =>
+        data.messageID === messageID && data.OT === OT && (data.eventId || '') === eventId,
+      );
+
+      if (matches.length === 0) return { deleted: false };
+
+      for (const match of matches) match.node.parentNode.removeChild(match.node);
+      await writeTemporaryRevisions(document);
+      return { deleted: true };
+    });
+
+    if (!result.deleted) {
+      return res.status(404).json({ ok: false, message: 'TemporaryRevision no encontrado.' });
+    }
+    return res.status(200).json({ ok: true, message: 'TemporaryRevision eliminado.' });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+app.get('/health', (_req, res) => res.status(200).json({ status: 'ok' }));
+
+app.use((error, req, res, next) => {
+  if (error instanceof SyntaxError && error.status === 400 && 'body' in error) {
+    return res.status(400).json({ ok: false, message: 'El body debe contener JSON válido.' });
+  }
+  const statusCode = error.statusCode || 500;
+  console.error(error);
+  return res.status(statusCode).json({
+    ok: false,
+    message: statusCode === 500 ? 'Error interno del servidor.' : error.message,
+  });
+});
+
+const server = createServer(app);
+server.listen(PORT, BIND_HOST, () => {
+  console.log(`Servicio escuchando en http://${BIND_HOST}:${PORT}`);
+  console.log(`XML utilizado: ${XML_PATH}`);
+});
+server.requestTimeout = 30_000;
+server.headersTimeout = 15_000;
+server.keepAliveTimeout = 5_000;
