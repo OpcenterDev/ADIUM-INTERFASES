@@ -247,7 +247,10 @@ function describeWorkOrderResult(options, OT) {
     case "0200": return `${OT} Cancelada con éxito`;
     case "0201": return `${OT} Previamente cancelada`;
     case "0500": return `${OT} No existe en EBR`;
-    case "0501": return `${OT} Previamente finalizada en EBR`;
+    case "0501":
+      return options.error?.workOrderState === "S"
+        ? `${OT} No modificable en EBR (estado S)`
+        : `${OT} Previamente finalizada en EBR`;
     case "2200": return `${OT} Previamente creada`;
     case "2201": return `${OT} Creada con exito`;
     case "2500": return `${OT} / SKU ${sku} No existente (requiere reintento)`;
@@ -270,6 +273,12 @@ function notifyWorkOrder({ body, data, status, isCancellation }, messageDetail) 
   const createdOT = creation && getWorkOrderNumber(null, data);
   const qadBatchCode = createdOT && getEntityValue(data.entities, "WO_H_CREATE_MODIFY", "WOH_XFIELD_01");
   const ebrBatchCode = createdOT && getEntityValue(data.entities, "WO_H_CREATE_MODIFY", "WOH_BATCHCODE");
+  const cancellationTargets = isCancellation && status === "pending"
+    ? data.entities.map((entity) => ({
+        OT: getEntityValue([entity], "WO_H_CANCEL", "WOH_NUMBER"),
+        index: getEntityValue([entity], "WO_H_CANCEL", "WOH_INDEX"),
+      }))
+    : null;
   const notification = {
     messageID: getMessageId(body, data),
     OT: createdOT || getWorkOrderNumber(body, data),
@@ -280,6 +289,7 @@ function notifyWorkOrder({ body, data, status, isCancellation }, messageDetail) 
       qadWorkOrderNumber: getWorkOrderNumber(body)?.trim().slice(0, 8),
     }),
     ...(qadBatchCode && ebrBatchCode && { qadBatchCode, ebrBatchCode }),
+    ...(cancellationTargets && { cancellationTargets }),
   };
 
   if (!NOTIFICATION_SERVICE_URL) {
@@ -475,12 +485,18 @@ function validateCancellationBody(body) {
   };
 }
 
-function finalizedWorkOrderError(workOrderNumbers) {
+function isNonModifiableWorkOrder({ estado }) {
+  return estado === "E" || estado === "S";
+}
+
+function nonModifiableWorkOrderError(workOrders) {
+  const workOrderState = workOrders.some(({ estado }) => estado === "S") ? "S" : "E";
   const error = new Error(
-    `No se puede cancelar una OT finalizada (estado E): ${workOrderNumbers.join(", ")}`
+    `OT no modificable en EBR: ${workOrders.map(({ numof, estado }) => numof + " (" + estado + ")").join(", ")}`
   );
   error.status = 409;
   error.notificationCode = "0501";
+  error.workOrderState = workOrderState;
   return error;
 }
 
@@ -500,14 +516,12 @@ async function findWorkOrdersToCancel(client, workOrderPrefix) {
     [workOrderPrefix]
   );
 
-  const finalized = result.rows.filter(({ estado }) => estado === "E");
-  if (finalized.length > 0) {
-    throw finalizedWorkOrderError(finalized.map(({ numof }) => numof));
-  }
+  const blocked = result.rows.filter(isNonModifiableWorkOrder);
+  if (blocked.length > 0) throw nonModifiableWorkOrderError(blocked);
   return result.rows;
 }
 
-async function validateWorkOrdersNotFinalized(client, cancellationEntities) {
+async function validateWorkOrdersModifiable(client, cancellationEntities) {
   const numbers = [...new Set(
     cancellationEntities
       .map((entity) => getEntityValue([entity], "WO_H_CANCEL", "WOH_NUMBER"))
@@ -518,16 +532,16 @@ async function validateWorkOrdersNotFinalized(client, cancellationEntities) {
 
   const result = await client.query(
     `
-      SELECT DISTINCT TRIM(e.numof) AS numof
+      SELECT DISTINCT TRIM(e.numof) AS numof, TRIM(e.etat) AS estado
       FROM ${LIVE_SCHEMA}.xfp_ofentete e
       WHERE TRIM(e.numof) = ANY($1::text[])
-        AND TRIM(e.etat) = 'E'
+        AND TRIM(e.etat) IN ('E', 'S')
       ORDER BY numof
     `,
     [numbers]
   );
   if (result.rows.length > 0) {
-    throw finalizedWorkOrderError(result.rows.map(({ numof }) => numof));
+    throw nonModifiableWorkOrderError(result.rows);
   }
 }
 
@@ -701,13 +715,11 @@ async function findActiveWorkOrders(client, base) {
     .filter((row) => revisionBase(String(row.numof)) === base)
     .sort((left, right) => revisionOrdinal(right.numof) - revisionOrdinal(left.numof));
   const latestOrdinal = revisionOrdinal(revisions[0]?.numof);
-  const finalized = revisions.filter(({ numof, estado }) =>
-    estado === "E" && revisionOrdinal(numof) === latestOrdinal
+  const blocked = revisions.filter((revision) =>
+    revisionOrdinal(revision.numof) === latestOrdinal && isNonModifiableWorkOrder(revision)
   );
-  if (finalized.length > 0) {
-    throw finalizedWorkOrderError(finalized.map(({ numof }) => numof));
-  }
-  return revisions.filter(({ estado }) => estado !== "E");
+  if (blocked.length > 0) throw nonModifiableWorkOrderError(blocked);
+  return revisions.filter((revision) => !isNonModifiableWorkOrder(revision));
 }
 
 function workOrderMatchesRequest(workOrder, fields) {
@@ -1466,7 +1478,7 @@ app.post(["/api/imports", "/api/work-orders/cancel"], limits.importLimiter, toke
 
     if (!isCancellation && cancellationEntities.length > 0) {
       failureStage = "cancellation_validation";
-      await validateWorkOrdersNotFinalized(client, cancellationEntities);
+      await validateWorkOrdersModifiable(client, cancellationEntities);
     }
 
     if (cancellationEntities.length > 0 && creationEntities.length > 0) {
@@ -1498,6 +1510,7 @@ app.post(["/api/imports", "/api/work-orders/cancel"], limits.importLimiter, toke
         cancellationWorkOrders
       );
       if (!cancelled) {
+        await validateWorkOrdersModifiable(client, cancellationEntities);
         const error = new Error("No se puede crear la nueva revision: las revisiones anteriores siguen activas");
         error.status = 409;
         return acknowledgeWorkOrder(res, {
@@ -1522,7 +1535,7 @@ app.post(["/api/imports", "/api/work-orders/cancel"], limits.importLimiter, toke
         failureStage = "work_order_preparation";
         const base = revisionBase(nextNumber);
         await lockWorkOrderFamily(client, base);
-        await validateWorkOrdersNotFinalized(client, cancellationEntities);
+        await validateWorkOrdersModifiable(client, cancellationEntities);
         if (await nextAvailableWorkOrderNumber(client, base) !== nextNumber) {
           throw invalid("Cambió la revisión vigente en EBR mientras se cancelaban las anteriores: " + base);
         }
