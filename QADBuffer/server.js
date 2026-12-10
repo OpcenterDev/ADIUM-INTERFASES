@@ -154,9 +154,11 @@ function appendRevision(root, revision) {
   element.ele('status').txt(revision.status).up();
   element.ele('datetime').txt(revision.datetime).up();
   element.ele('messageDetail').txt(revision.messageDetail).up();
+  element.ele('retryCount').txt('0').up();
   if (revision.eventId) element.ele('eventId').txt(revision.eventId).up();
   if (revision.qadBatchCode) element.ele('qadBatchCode').txt(revision.qadBatchCode).up();
   if (revision.ebrBatchCode) element.ele('ebrBatchCode').txt(revision.ebrBatchCode).up();
+  if (revision.cancellationTargets) element.ele('cancellationTargets').txt(revision.cancellationTargets).up();
   element.up();
 }
 
@@ -167,8 +169,21 @@ function getRevisionData(body) {
         ebrBatchCode: requiredString(body.ebrBatchCode, 'ebrBatchCode'),
       }
     : {};
+  let cancellationTargets;
+  if (body.cancellationTargets !== undefined) {
+    if (!Array.isArray(body.cancellationTargets) || body.cancellationTargets.length === 0) {
+      const error = new Error('cancellationTargets debe contener al menos una revisión.');
+      error.statusCode = 400;
+      throw error;
+    }
+    cancellationTargets = JSON.stringify(body.cancellationTargets.map((target) => ({
+      OT: requiredString(target?.OT, 'cancellationTargets.OT'),
+      index: requiredString(target?.index, 'cancellationTargets.index'),
+    })));
+  }
   return {
     ...batch,
+    ...(cancellationTargets && { cancellationTargets }),
     messageID: requiredString(body.messageID, 'messageID'),
     OT: requiredString(body.OT, 'OT'),
     status: typeof body.status === 'string' ? body.status : '',
@@ -189,7 +204,7 @@ app.post('/temporary-revision', requireServiceJwt, async (req, res, next) => {
       );
 
       if (existing) {
-        for (const field of ['messageID', 'OT', 'status', 'datetime', 'messageDetail', 'qadBatchCode', 'ebrBatchCode']) {
+        for (const field of ['messageID', 'OT', 'status', 'datetime', 'messageDetail', 'qadBatchCode', 'ebrBatchCode', 'cancellationTargets']) {
           if (revision[field] === undefined) continue;
           const fieldNode = Array.from(existing.node.childNodes || []).find(
             (child) => child.nodeType === 1 && child.nodeName === field,
@@ -243,6 +258,37 @@ app.post('/work-order-state', requireServiceJwt, async (req, res, next) => {
       return res.status(404).json({ ok: false, message: 'No existe el messageID original para la OT ' + OT });
     }
     return res.status(result === 'created' ? 201 : 200).json({ ok: true, action: result });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+app.patch('/temporary-revision', requireServiceJwt, async (req, res, next) => {
+  try {
+    const body = req.body || {};
+    const messageID = requiredString(body.messageID, 'messageID');
+    const OT = requiredString(body.OT, 'OT');
+    const eventId = body.eventId || '';
+    const { retryCount, retryExhausted, qadDelivered } = body;
+    if (!Number.isInteger(retryCount) || retryCount < 0 || retryCount > 5 ||
+        typeof retryExhausted !== 'boolean' || typeof qadDelivered !== 'boolean') {
+      return res.status(400).json({ ok: false, message: 'Datos de reintento inválidos.' });
+    }
+    const updated = await withXmlLock(async () => {
+      const { document, revisions } = await readTemporaryRevisions();
+      const match = revisions.find(({ data }) =>
+        data.messageID === messageID && data.OT === OT && (data.eventId || '') === eventId,
+      );
+      if (!match) return false;
+      for (const [field, value] of Object.entries({ retryCount, retryExhausted, qadDelivered })) {
+        const child = Array.from(match.node.childNodes).find((node) => node.nodeName === field);
+        if (child) child.textContent = String(value);
+        else match.node.appendChild(create().ele(field).txt(String(value)).node);
+      }
+      await writeTemporaryRevisions(document);
+      return true;
+    });
+    return res.status(updated ? 200 : 404).json({ ok: updated });
   } catch (error) {
     return next(error);
   }
