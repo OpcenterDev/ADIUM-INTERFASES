@@ -79,6 +79,8 @@ const LIVE_SCHEMA = sqlIdentifier(
 );
 
 const processing = new Set();
+const retryUpdates = new Map();
+const MAX_RETRIES = 5;
 let stopped = false;
 let stateListener = null;
 
@@ -139,6 +141,7 @@ async function postQadSoap(body, soapAction, delivery) {
 
   const response = await fetchWithTls(QAD_SOAP_URL, {
     method: 'POST',
+    signal: AbortSignal.timeout(15_000),
     headers: {
       'content-type': 'text/xml; charset=utf-8',
       SOAPAction: soapAction,
@@ -205,6 +208,10 @@ async function readRevisions() {
       datetime: readText(node, 'datetime'),
       messageDetail: readText(node, 'messageDetail'),
       eventId: readText(node, 'eventId'),
+      cancellationTargets: readText(node, 'cancellationTargets'),
+      retryCount: Number(readText(node, 'retryCount')) || 0,
+      retryExhausted: readText(node, 'retryExhausted') === 'true',
+      qadDelivered: readText(node, 'qadDelivered') === 'true',
     }));
 }
 
@@ -221,9 +228,31 @@ async function findWorkOrder(OT) {
   return result.rows[0] || null;
 }
 
+async function getCancellationResult(targets) {
+  if (!Array.isArray(targets) || targets.length === 0) throw new Error('Faltan revisiones de cancelación.');
+  const { rows } = await pool.query(
+    `
+      SELECT TRIM(order_header.etat) AS state
+      FROM json_to_recordset($1::json) AS requested(ot text, idx text)
+      LEFT JOIN ${LIVE_SCHEMA}.xfp_ofentete AS order_header
+        ON TRIM(order_header.numof) = requested.ot
+       AND TRIM(order_header.indiceof::text) = requested.idx
+    `,
+    [JSON.stringify(targets.map(({ OT, index }) => ({ ot: OT, idx: index })))],
+  );
+  if (rows.some(({ state }) => state === 'S')) {
+    return { status: '0501', blockedState: 'S' };
+  }
+  if (rows.some(({ state }) => state === 'E')) return { status: '0501' };
+  if (rows.length === targets.length && rows.every(({ state }) => state === 'N')) {
+    return { status: '0200' };
+  }
+  return null;
+}
+
 async function sendToQad(delivery) {
   const token = await authenticateQad(delivery);
-  await postQadSoap(
+  const response = await postQadSoap(
     soapEnvelope(`
       <urn:ebr_resp>
         <urn:token>${xmlEscape(token)}</urn:token>
@@ -236,11 +265,28 @@ async function sendToQad(delivery) {
     'ebr_resp',
     delivery,
   );
+  const code = response.match(/<(?:[\w.-]+:)?codigo\b[^>]*>\s*([^<]+?)\s*<\//i)?.[1];
+  if (code === '3') throw new Error('QAD rechazó ebr_resp con código funcional 3.');
+}
+
+async function saveRetryState(revision, state) {
+  const { messageID, OT, eventId } = revision;
+  const response = await fetchWithTls(QAD_BUFFER_URL, {
+    method: 'PATCH',
+    signal: AbortSignal.timeout(10_000),
+    headers: { 'content-type': 'application/json', authorization: serviceAuthorization() },
+    body: JSON.stringify({ messageID, OT, eventId, ...state }),
+  });
+  if (!response.ok && response.status !== 404) {
+    throw new Error('QADBuffer respondió HTTP ' + response.status + ' al guardar el reintento.');
+  }
+  return response.ok;
 }
 
 async function deleteFromQadBuffer(revision) {
   const response = await fetchWithTls(QAD_BUFFER_URL, {
     method: 'DELETE',
+    signal: AbortSignal.timeout(10_000),
     headers: {
       'content-type': 'application/json',
       authorization: serviceAuthorization(),
@@ -248,7 +294,7 @@ async function deleteFromQadBuffer(revision) {
     body: JSON.stringify({ messageID: revision.messageID, OT: revision.OT, eventId: revision.eventId }),
   });
 
-  if (!response.ok) {
+  if (!response.ok && response.status !== 404) {
     throw new Error(`QADBuffer respondió HTTP ${response.status} al eliminar`);
   }
 }
@@ -268,17 +314,18 @@ function describeMonitoringResult(revision, status) {
   }
 }
 
-async function notifyAndDelete(revision, status) {
+async function notifyAndDelete(revision, status, messageDetail = describeMonitoringResult(revision, status)) {
   const delivery = {
     attemptId: require('node:crypto').randomUUID(),
     messageID: revision.messageID,
     OT: revision.OT,
     ...(revision.eventId && { eventId: revision.eventId }),
     status,
-    messageDetail: describeMonitoringResult(revision, status),
+    messageDetail,
   };
   writeMonitoringLog('qad_attempt', delivery);
   await sendToQad(delivery);
+  revision.qadDelivered = true;
   await deleteFromQadBuffer(revision);
   writeMonitoringLog('qad_result', {
     ...delivery,
@@ -288,27 +335,46 @@ async function notifyAndDelete(revision, status) {
 }
 
 async function processRevision(revision) {
-  writeMonitoringLog('revision_attempt', {
-    messageID: revision.messageID || null,
-    OT: revision.OT || null,
-    status: revision.status || null,
-  });
-  if (!revision.messageID || !revision.OT || !revision.datetime) {
-    console.error('TemporaryRevision inválida; se conserva en el XML:', revision);
-    return;
-  }
+  if (!revision.messageID || !revision.OT || !revision.datetime) return;
+  const entryKey = JSON.stringify([revision.messageID, revision.OT, revision.eventId]);
+  if (revision.retryExhausted && !retryUpdates.has(entryKey)) return;
 
   const key = revision.OT;
   if (processing.has(key)) return;
   processing.add(key);
 
   try {
+    const pendingUpdate = retryUpdates.get(entryKey);
+    if (pendingUpdate) {
+      const saved = await saveRetryState(revision, pendingUpdate).catch(() => null);
+      if (saved === null) return;
+      retryUpdates.delete(entryKey);
+      if (!saved) return;
+      Object.assign(revision, pendingUpdate);
+    }
+    if (revision.retryExhausted) return;
+    if (revision.qadDelivered) {
+      await deleteFromQadBuffer(revision);
+      writeMonitoringLog('qad_cleanup_complete', { messageID: revision.messageID, OT: revision.OT });
+      return;
+    }
     if (revision.status !== 'pending') {
       await notifyAndDelete(revision, revision.status);
       return;
     }
 
-    const workOrder = await findWorkOrder(revision.OT);
+    const isCancellation = Boolean(revision.cancellationTargets);
+    const cancellationResult = isCancellation
+      ? await getCancellationResult(JSON.parse(revision.cancellationTargets))
+      : null;
+    if (cancellationResult) {
+      const { status, blockedState } = cancellationResult;
+      const messageDetail = blockedState === 'S' ? `${revision.OT} No modificable en EBR (estado S)` : undefined;
+      await notifyAndDelete(revision, status, messageDetail);
+      return;
+    }
+
+    const workOrder = isCancellation ? null : await findWorkOrder(revision.OT);
 
     if (workOrder?.etat === 'C') {
       await notifyAndDelete(revision, '2201');
@@ -322,8 +388,7 @@ async function processRevision(revision) {
 
     const createdAt = Date.parse(revision.datetime);
     if (!Number.isFinite(createdAt)) {
-      console.error(`Datetime inválido para ${revision.OT}; se conserva en el XML.`);
-      return;
+      throw new Error('Datetime inválido en el XML.');
     }
 
     if (Date.now() - createdAt >= PENDING_TIMEOUT_MS) {
@@ -331,13 +396,22 @@ async function processRevision(revision) {
       return;
     }
 
-    console.log(`OT ${revision.OT}: pending, aún no creada; se reintentará.`);
   } catch (error) {
+    const state = {
+      retryCount: Math.min(revision.retryCount + 1, MAX_RETRIES),
+      retryExhausted: revision.retryCount >= MAX_RETRIES,
+      qadDelivered: revision.qadDelivered,
+    };
+    retryUpdates.set(entryKey, state);
+    const saved = await saveRetryState(revision, state).catch(() => null);
+    if (saved !== null) retryUpdates.delete(entryKey);
     writeMonitoringLog('revision_result', {
       messageID: revision.messageID,
       OT: revision.OT,
       status: revision.status,
-      result: 'error',
+      result: state.retryExhausted ? 'retry_exhausted' : 'error',
+      retryCount: state.retryCount,
+      retryStateSaved: saved === true,
       error: error.message,
     });
     console.error(`No se pudo procesar ${revision.OT}:`, error.message);
