@@ -228,6 +228,19 @@ app.post('/temporary-revision', requireServiceJwt, async (req, res, next) => {
   }
 });
 
+const IF2_STATES = Object.freeze({
+  C: ['3201', 'Creada'],
+  N: ['3202', 'Cancelada'],
+  L: ['3203', 'Lanzada'],
+  F: ['3204', 'En ejecución'],
+  E: ['3205', 'Cerrada'],
+  S: ['3205', 'Cerrada'],
+});
+
+function stateDetail(qadOT, OT, state) {
+  return `La Orden ${qadOT} en la version  ${OT} pasó al estado  ${IF2_STATES[state][1]} (${state}).`;
+}
+
 app.post('/work-order-state', requireServiceJwt, async (req, res, next) => {
   try {
     const body = req.body || {};
@@ -237,16 +250,42 @@ app.post('/work-order-state', requireServiceJwt, async (req, res, next) => {
     const eventId = requiredString(body.eventId, 'eventId');
     const datetime = requiredString(body.datetime, 'datetime');
     const transition = previous + '->' + state;
+    // Los eventos anteriores sin OT de QAD se conservan sin generar SOAP.
+    const outbound = body.interface === 'INTERFAZ-2';
+    const qadOT = outbound && body.qadWorkOrderNumber != null ? requiredString(body.qadWorkOrderNumber, 'qadWorkOrderNumber') : '';
+    const code = Object.hasOwn(IF2_STATES, state) ? IF2_STATES[state][0] : null;
+    if (outbound && !/^320[1-5]$/.test(code)) {
+      return res.status(400).json({ ok: false, message: 'Codigo de interfaz 2 invalido' });
+    }
     if (previous === state) {
       return res.status(200).json({ ok: true, action: 'ignored', transition });
     }
 
     const result = await withXmlLock(async () => {
       const { document, root, revisions } = await readTemporaryRevisions();
-      if (revisions.some(({ data }) => data.eventId === eventId)) return 'duplicate';
+      const existing = revisions.find(({ data }) => data.eventId === eventId);
+      if (existing) {
+        const {data,node} = existing;
+        if (!outbound || !qadOT || data.messageID || data.interface !== 'INTERFAZ-2' ||
+            data.OT !== OT || data.state !== state) return 'duplicate';
+        for (const [name,value] of Object.entries({
+          messageID:qadOT, messageDetail:stateDetail(qadOT,OT,state)
+        })) node.appendChild(create().ele(name).txt(value).node);
+        await writeTemporaryRevisions(document);
+        return 'resolved';
+      }
       const element = root.ele('TemporaryRevision');
       element.ele('OT').txt(OT);
       element.ele('state').txt(state);
+      if (outbound) {
+        element.ele('interface').txt('INTERFAZ-2');
+        element.ele('status').txt(code);
+        if (qadOT) {
+          element.ele('messageID').txt(qadOT);
+          element.ele('messageDetail').txt(stateDetail(qadOT, OT, state));
+        }
+        element.ele('retryCount').txt('0');
+      }
       element.ele('eventId').txt(eventId);
       element.ele('datetime').txt(datetime);
       await writeTemporaryRevisions(document);

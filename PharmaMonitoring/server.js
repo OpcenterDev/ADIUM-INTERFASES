@@ -212,6 +212,8 @@ async function readRevisions() {
       datetime: readText(node, 'datetime'),
       messageDetail: readText(node, 'messageDetail'),
       eventId: readText(node, 'eventId'),
+      interface: readText(node, 'interface'),
+      state: readText(node, 'state'),
       cancellationTargets: readText(node, 'cancellationTargets'),
       xsiTransferId: readText(node, 'xsiTransferId'),
       retryCount: Number(readText(node, 'retryCount')) || 0,
@@ -387,16 +389,40 @@ async function notifyAndDelete(revision, status, messageDetail = describeMonitor
   console.log(`OT ${revision.OT}: notificada con estado ${status} y eliminada del XML.`);
 }
 
+async function resolveQadOrder(revision) {
+  const {rows} = await pool.query(
+    `SELECT DISTINCT btrim(xfield_00) AS qad_ot
+       FROM ${LIVE_SCHEMA}.xfp_ofentete
+      WHERE btrim(numof)=$1 AND nullif(btrim(xfield_00),'') IS NOT NULL
+      LIMIT 2`, [revision.OT]);
+  if (rows.length !== 1) {
+    writeMonitoringLog('if2_unresolved',{OT:revision.OT,eventId:revision.eventId, matches:rows.length});
+    return;
+  }
+  await forwardWorkOrderState(JSON.stringify({
+    interface:'INTERFAZ-2',eventId:revision.eventId,OT:revision.OT,
+    state:revision.state,datetime:revision.datetime,qadWorkOrderNumber:rows[0].qad_ot
+  }));
+}
+
 async function processRevision(revision) {
-  if (!revision.messageID || !revision.OT || !revision.datetime) return;
+  if (!revision.OT || !revision.datetime) return;
+  if (!revision.messageID && revision.interface !== 'INTERFAZ-2') return;
   const entryKey = JSON.stringify([revision.messageID, revision.OT, revision.eventId]);
   if (revision.retryExhausted && !retryUpdates.has(entryKey)) return;
 
-  const key = revision.OT;
+  const stateEvent = revision.interface === 'INTERFAZ-2';
+  if (stateEvent && (!revision.eventId || process.env.QAD_IF2_ENABLED !== 'true')) return;
+  const key = stateEvent ? JSON.stringify(['INTERFAZ-2', revision.OT]) : revision.OT;
   if (processing.has(key)) return;
   processing.add(key);
 
   try {
+    if (stateEvent && !revision.messageID) {
+      await resolveQadOrder(revision).catch(error => writeMonitoringLog('if2_lookup_error',
+        {OT:revision.OT,eventId:revision.eventId,error:error.message}));
+      return;
+    }
     const pendingUpdate = retryUpdates.get(entryKey);
     if (pendingUpdate) {
       const saved = await saveRetryState(revision, pendingUpdate).catch(() => null);
@@ -483,10 +509,29 @@ async function processRevision(revision) {
   }
 }
 
+// Un aviso por secuencia y por ciclo. El SOAP de estados no demora el sondeo de la interfaz 1.
+let stateCycleRunning = false;
+async function pollStateEvents(revisions) {
+  if (stateCycleRunning || process.env.QAD_IF2_ENABLED !== 'true') return;
+  stateCycleRunning = true;
+  const seen = new Set();
+  try {
+    for (const entry of revisions) {
+      if (stopped) break;
+      if (entry.interface !== 'INTERFAZ-2' || entry.retryExhausted || seen.has(entry.OT)) continue;
+      seen.add(entry.OT);
+      await processRevision(entry);
+    }
+  } finally {
+    stateCycleRunning = false;
+  }
+}
+
 async function poll() {
   try {
     const revisions = await readRevisions();
-    await Promise.all(revisions.map(processRevision));
+    void pollStateEvents(revisions).catch(error => writeMonitoringLog('if2_poll_error',{error:error.message}));
+    await Promise.all(revisions.filter(r => r.interface !== 'INTERFAZ-2').map(processRevision));
   } catch (error) {
     if (error.code === 'ENOENT') {
       console.error(`No existe el XML configurado: ${XML_PATH}`);
@@ -507,10 +552,13 @@ async function listenForWorkOrderStates() {
       client.once('end', resolve);
       client.once('error', reject);
       client.on('notification', (event) => {
-        if (event.channel !== 'qad_ot_estado' || stopped) return;
+        if (stopped) return;
+        if (event.channel === 'qad_if2_estado') {
+          if (process.env.QAD_IF2_ENABLED !== 'true') return;
+        } else if (event.channel !== 'qad_ot_estado') return;
         void forwardWorkOrderState(event.payload);
       });
-      client.query('LISTEN qad_ot_estado').then(() => {
+      client.query(process.env.QAD_IF2_ENABLED === 'true' ? 'LISTEN qad_if2_estado' : 'LISTEN qad_ot_estado').then(() => {
         writeMonitoringLog('work_order_state_listening');
       }, reject);
     });
@@ -527,6 +575,7 @@ async function forwardWorkOrderState(payload) {
   let event;
   try {
     event = JSON.parse(payload);
+    if (event.interface === 'INTERFAZ-2' && process.env.QAD_IF2_ENABLED !== 'true') return;
     const result = await fetchWithTls(new URL('work-order-state', QAD_BUFFER_URL).href, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: serviceAuthorization() },
@@ -560,4 +609,4 @@ console.log(`PharmaMonitoring iniciado.`);
 console.log(`XML observado: ${XML_PATH}`);
 console.log(`Intervalo: ${MONITOR_INTERVAL_MS} ms; timeout pending: ${PENDING_TIMEOUT_MS} ms`);
 void poll();
-if (process.env.QAD_OT_STATUS_LISTEN === 'true') void listenForWorkOrderStates();
+if (process.env.QAD_IF2_ENABLED === 'true' || process.env.QAD_OT_STATUS_LISTEN === 'true') void listenForWorkOrderStates();

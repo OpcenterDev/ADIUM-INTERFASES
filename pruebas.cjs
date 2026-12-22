@@ -63,15 +63,53 @@ fs.copyFileSync(p.join(tmp,"TemporaryRevision.xml"),p.join(shared,"test.xml"));
 const route=(app._router||app.router).stack.find(x=>x.route?.path==="/work-order-state").route.stack.at(-1).handle;
 const send=()=>route({body:{OT:"AOTEST01A1",state:"L",eventId:"test",datetime:new Date().toISOString()}},res,e=>{throw e});
 assert.equal((await send()).action,"created");assert.equal((await send()).action,"duplicate");assert.match(fs.readFileSync(p.join(tmp,"TemporaryRevision.xml"),"utf8"),/<state>L<\/state>/);
+const event={interface:"INTERFAZ-2",OT:"AOTEST01A1",qadWorkOrderNumber:"QAD-OT-000123",datetime:new Date().toISOString()};
+const submit=body=>route({body},res,e=>{throw e});
+for(let n=1;n<=6;n++){
+ const body={...event,state:"CNLFES"[n-1],eventId:"if2-"+n,...(n===1?{OT:"OT181680A1",qadWorkOrderNumber:"OT181680"}:n===4?{OT:"OT181692A1",qadWorkOrderNumber:"OT181692"}:{})};
+ if(n===2) assert.equal((await submit({...body,qadWorkOrderNumber:undefined})).action,"created");
+ assert.equal((await submit(body)).action,n===2?"resolved":"created");
+ assert.equal((await submit(body)).action,"duplicate");
+}
+await submit({...event,state:"X",eventId:"missing"});assert.equal(res.code,400);
+fs.copyFileSync(p.join(tmp,"TemporaryRevision.xml"),p.join(shared,"test.xml"));
 }else{
 process.env.PHARMA_MONITORING_LOG_PATH=p.join(tmp,"monitoring.log");
 process.env.TEMPORARY_REVISION_XML_PATH="../QADBuffer/TemporaryRevision.xml";
 process.env.QAD_OT_STATUS_LISTEN="false";
+process.env.QAD_IF2_ENABLED="false";
 let soap,deleted=false;
-const monitor=new Function("require","__dirname","capture",src.replace("const XML_PATH =", "const XML_PATH = "+JSON.stringify(p.join(shared,"test.xml"))+"; //")+"\nauthenticateQad=async()=> 'test'; postQadSoap=async body=>{capture(body);return '<codigo>0</codigo>'};deleteFromQadBuffer=async()=>capture(null);return {processRevision,readRevisions}")(load,dir,v=>{if(v===null)deleted=true;else soap=v});
+const monitor=new Function("require","__dirname","capture",src.replace("const XML_PATH =", "const XML_PATH = "+JSON.stringify(p.join(shared,"test.xml"))+"; //")+"\nauthenticateQad=async()=> 'test'; postQadSoap=async body=>{capture(body);return '<codigo>0</codigo>'};deleteFromQadBuffer=async()=>capture(null);return {processRevision,readRevisions,pool,setForward:fn=>{forwardWorkOrderState=fn}}")(load,dir,v=>{if(v===null)deleted=true;else soap=v});
 const [revision]=await monitor.readRevisions();
 await monitor.processRevision(revision);
 assert.match(soap,/<urn:codigomensaje>2508</);assert.match(soap,/<urn:mensajeid>m1</);assert.match(soap,/FO vigente/);assert(deleted);
+const events=(await monitor.readRevisions()).filter(r=>r.interface==="INTERFAZ-2");
+assert.equal(events.length,6);
+soap=null;deleted=false;
+await monitor.processRevision(events[0]);assert.equal(soap,null);assert(!deleted);
+process.env.QAD_IF2_ENABLED="true";
+let resolved;
+monitor.setForward(json=>{resolved=JSON.parse(json)});
+for(const count of [0,2,1]){
+ monitor.pool.query=async(sql,args)=>{
+  assert.deepEqual(args,["AOTEST01A1"]);assert(sql.includes("xfield_00") && sql.includes("xfp_ofentete"));
+  return {rows:Array.from({length:count},(_,i)=>({qad_ot:"QAD-OT-000123"+i}))};
+ };
+ await monitor.processRevision({...events[1],messageID:""});
+ if(count===1)assert.equal(resolved.qadWorkOrderNumber,"QAD-OT-0001230");
+ else assert.equal(resolved,undefined);
+ assert.equal(soap,null);
+}
+for(const [i,event] of events.entries()){
+ soap=null;deleted=false;
+ await monitor.processRevision(event);
+ assert(deleted);
+ const original=i===0?"OT181680":i===3?"OT181692":"QAD-OT-000123";
+ assert(soap.includes("<urn:mensajeid>"+original+"</urn:mensajeid>"));
+ assert(soap.includes("<urn:codigomensaje>320"+Math.min(i+1,5)+"</urn:codigomensaje>"));
+ const label=["Creada","Cancelada","Lanzada","En ejecuci\u00f3n","Cerrada","Cerrada"][i];
+ assert(soap.includes("<urn:mensajedetalle>La Orden "+original+" en la version  "+event.OT+" pas\u00f3 al estado  "+label+" ("+"CNLFES"[i]+").</urn:mensajedetalle>"));
+}
 const xml=new Function("require","__dirname",src+"\nreturn XML_PATH")(load,dir);assert.equal(xml,p.resolve(dir,"../QADBuffer/TemporaryRevision.xml"));
 }
 console.log(name,"OK");
