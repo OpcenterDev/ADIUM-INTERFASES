@@ -77,6 +77,10 @@ const LIVE_SCHEMA = sqlIdentifier(
   "OPCENTER_LIVE_SCHEMA",
   process.env.OPCENTER_LIVE_SCHEMA || "live1234",
 );
+const XSI_SCHEMA = sqlIdentifier(
+  'OPCENTER_XSI_SCHEMA',
+  process.env.OPCENTER_XSI_SCHEMA || 'xsi1234',
+);
 
 const processing = new Set();
 const retryUpdates = new Map();
@@ -209,6 +213,7 @@ async function readRevisions() {
       messageDetail: readText(node, 'messageDetail'),
       eventId: readText(node, 'eventId'),
       cancellationTargets: readText(node, 'cancellationTargets'),
+      xsiTransferId: readText(node, 'xsiTransferId'),
       retryCount: Number(readText(node, 'retryCount')) || 0,
       retryExhausted: readText(node, 'retryExhausted') === 'true',
       qadDelivered: readText(node, 'qadDelivered') === 'true',
@@ -226,6 +231,46 @@ async function findWorkOrder(OT) {
     [OT],
   );
   return result.rows[0] || null;
+}
+
+async function findXsiImportError(transferId, includeRetry) {
+  const { rows } = await pool.query(
+    `SELECT TRIM(errordescription) AS description
+     FROM ${XSI_SCHEMA}.importentities
+     WHERE transferid = $1
+       AND (UPPER(TRIM(status)) = 'ERROR'
+         OR ($2 AND UPPER(TRIM(status)) = 'RETRY'))
+     ORDER BY (UPPER(TRIM(status)) = 'ERROR') DESC,
+              (NULLIF(TRIM(errordescription), '') IS NOT NULL) DESC,
+              datestatus DESC NULLS LAST, id DESC
+     LIMIT 1`,
+    [transferId, includeRetry],
+  );
+  return rows[0]
+    ? rows[0].description || 'XSI registró un error de importación sin descripción.'
+    : null;
+}
+
+async function saveXsiImportError(revision, messageDetail) {
+  const url = new URL(QAD_BUFFER_URL);
+  url.pathname = url.pathname.replace(/\/$/, '') + '/xsi-error';
+  const response = await fetchWithTls(url.href, {
+    method: 'PATCH',
+    signal: AbortSignal.timeout(10_000),
+    headers: {
+      'content-type': 'application/json',
+      authorization: serviceAuthorization(),
+    },
+    body: JSON.stringify({
+      messageID: revision.messageID,
+      OT: revision.OT,
+      xsiTransferId: revision.xsiTransferId,
+      messageDetail,
+    }),
+  });
+  if (!response.ok && response.status !== 404) {
+    throw new Error(`QADBuffer respondió HTTP ${response.status} al guardar el error XSI`);
+  }
 }
 
 async function getCancellationResult(targets) {
@@ -266,7 +311,15 @@ async function sendToQad(delivery) {
     delivery,
   );
   const code = response.match(/<(?:[\w.-]+:)?codigo\b[^>]*>\s*([^<]+?)\s*<\//i)?.[1];
-  if (code === '3') throw new Error('QAD rechazó ebr_resp con código funcional 3.');
+  if (code === '3') {
+    const message = response.match(/<(?:[\w.-]+:)?mensaje\b[^>]*>([^<]*)<\//i)?.[1] || '';
+    if (/no se encontr[oó] registro en zebrd_det para zebrd_id\s*:/i.test(message)) {
+      const error = new Error(`MessageID inexistente en QAD: ${delivery.messageID}`);
+      error.bufferStatus = '2507';
+      throw error;
+    }
+    throw new Error('QAD rechazó ebr_resp con código funcional 3.');
+  }
 }
 
 async function saveRetryState(revision, state) {
@@ -374,6 +427,19 @@ async function processRevision(revision) {
       return;
     }
 
+    const createdAt = Date.parse(revision.datetime);
+    if (!Number.isFinite(createdAt)) {
+      throw new Error('Datetime inválido en el XML.');
+    }
+    const timedOut = Date.now() - createdAt >= PENDING_TIMEOUT_MS;
+    if (!isCancellation && revision.xsiTransferId) {
+      const xsiError = await findXsiImportError(revision.xsiTransferId, timedOut);
+      if (xsiError) {
+        await saveXsiImportError(revision, xsiError);
+        return;
+      }
+    }
+
     const workOrder = isCancellation ? null : await findWorkOrder(revision.OT);
 
     if (workOrder?.etat === 'C') {
@@ -386,21 +452,18 @@ async function processRevision(revision) {
       return;
     }
 
-    const createdAt = Date.parse(revision.datetime);
-    if (!Number.isFinite(createdAt)) {
-      throw new Error('Datetime inválido en el XML.');
-    }
-
-    if (Date.now() - createdAt >= PENDING_TIMEOUT_MS) {
+    if (timedOut) {
       await notifyAndDelete(revision, '3000');
       return;
     }
 
   } catch (error) {
+    const missingMessageId = error.bufferStatus === '2507';
     const state = {
       retryCount: Math.min(revision.retryCount + 1, MAX_RETRIES),
-      retryExhausted: revision.retryCount >= MAX_RETRIES,
+      retryExhausted: missingMessageId || revision.retryCount >= MAX_RETRIES,
       qadDelivered: revision.qadDelivered,
+      ...(missingMessageId && { status: '2507', messageDetail: error.message }),
     };
     retryUpdates.set(entryKey, state);
     const saved = await saveRetryState(revision, state).catch(() => null);
@@ -408,8 +471,8 @@ async function processRevision(revision) {
     writeMonitoringLog('revision_result', {
       messageID: revision.messageID,
       OT: revision.OT,
-      status: revision.status,
-      result: state.retryExhausted ? 'retry_exhausted' : 'error',
+      status: state.status || revision.status,
+      result: missingMessageId ? 'qad_message_id_not_found' : state.retryExhausted ? 'retry_exhausted' : 'error',
       retryCount: state.retryCount,
       retryStateSaved: saved === true,
       error: error.message,

@@ -226,6 +226,14 @@ controls.request.addEventListener('submit', async event => {
     controls.status.textContent = [result.status,result.statusText].filter(Boolean).join(' ');
     controls.status.className = result.status >= 400 ? 'bad' : 'ok';
     controls.details.textContent = result.milliseconds + ' ms · ' + result.bytes + ' bytes' + (result.truncated ? ' · Vista truncada a 1 MB' : '');
+    let payload;
+    try { payload = JSON.parse(result.body); } catch {}
+    if (Array.isArray(payload?.results)) {
+      const rows = payload.results;
+      const errors = rows.filter(row => Number(row?.status) >= 400).length;
+      controls.details.textContent += ' | OT: ' + rows.length + ' | Con error: ' + errors;
+      if (errors) controls.status.className = 'bad';
+    }
     render();
     controls.copy.disabled = false;
   } catch (error) {

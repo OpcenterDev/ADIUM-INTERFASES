@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+certs/
+logs/
+daemon/
+*.log
+*.zip
+*.key
+*.pfx
+*.pem
+*.tmp
+*.bak
+TemporaryRevision.xml
+WorkOrderMessageIds.json
+SHA256.csv

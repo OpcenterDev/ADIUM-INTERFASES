@@ -61,7 +61,7 @@ const TRANSFER_DEFINITIONS = Object.freeze({
   PERSON: { direction: "XSI_TO_XFP", scriptCode: "XSI2XFP_PERSON" },
   RECEIPT: { direction: "XSI_TO_XFP", scriptCode: "XSI2XFP_RECEIPT" },
   RSPHRASES: { direction: "XSI_TO_XFP", scriptCode: "XSI2XFP_RSPHRASES" },
-  WO: { direction: "XSI_TO_XFP", scriptCode: "XSI2XFP_WO" },
+  WO: { direction: "XSI_TO_XFP", scriptCode: "XSI2XFP_WO_LOT" },
   TRANSAC: { direction: "XFP_TO_XSI", scriptCode: "XFP2XSI_TRANSAC" },
   ERROR: { direction: "XFP_TO_XFP" },
 });
@@ -256,6 +256,7 @@ function describeWorkOrderResult(options, OT) {
     case "2500": return `${OT} / SKU ${sku} No existente (requiere reintento)`;
     case "2501": return `${OT} / SKU ${sku} No validado (requiere reintento)`;
     case "2502": return `${OT} / FO ${fo} No existente (requiere reintento)`;
+    case "2508": return options.error.message;
     case "2503":
       return options.error?.message === "FO Existe pero no es valido"
         ? `${OT} / FO ${fo} No validado (requiere reintento)`
@@ -268,7 +269,7 @@ function describeWorkOrderResult(options, OT) {
   }
 }
 
-function notifyWorkOrder({ body, data, status, isCancellation }, messageDetail) {
+async function notifyWorkOrder({ body, data, status, isCancellation, transferId }, messageDetail) {
   const creation = !isCancellation && status === "pending";
   const createdOT = creation && getWorkOrderNumber(null, data);
   const qadBatchCode = createdOT && getEntityValue(data.entities, "WO_H_CREATE_MODIFY", "WOH_XFIELD_01");
@@ -281,12 +282,13 @@ function notifyWorkOrder({ body, data, status, isCancellation }, messageDetail) 
     : null;
   const notification = {
     messageID: getMessageId(body, data),
-    OT: createdOT || getWorkOrderNumber(body, data),
+    OT: createdOT || getWorkOrderNumber(body) || getWorkOrderNumber(body, data),
     status,
     messageDetail,
     datetime: new Date().toISOString(),
     ...(createdOT && {
       qadWorkOrderNumber: getWorkOrderNumber(body)?.trim().slice(0, 8),
+      ...(transferId && { xsiTransferId: String(transferId) }),
     }),
     ...(qadBatchCode && ebrBatchCode && { qadBatchCode, ebrBatchCode }),
     ...(cancellationTargets && { cancellationTargets }),
@@ -329,7 +331,8 @@ function notifyWorkOrder({ body, data, status, isCancellation }, messageDetail) 
     url: NOTIFICATION_SERVICE_URL,
   });
 
-  void fetchWithTls(NOTIFICATION_SERVICE_URL, {
+  return fetchWithTls(NOTIFICATION_SERVICE_URL, {
+    signal: AbortSignal.timeout(10000),
     method: "POST",
     headers,
     body: JSON.stringify(notification),
@@ -345,6 +348,7 @@ function notifyWorkOrder({ body, data, status, isCancellation }, messageDetail) 
         httpStatus: response.status,
         result: "ok",
       });
+      return true;
     })
     .catch((error) => {
       writeIntegrationLog("notification_result", {
@@ -358,7 +362,7 @@ function notifyWorkOrder({ body, data, status, isCancellation }, messageDetail) 
     });
 }
 
-function acknowledgeWorkOrder(res, options) {
+async function acknowledgeWorkOrder(res, options) {
   const OT = getWorkOrderNumber(options.body, options.data);
   const messageDetail = describeWorkOrderResult(options, OT);
   writeIntegrationLog("work_order_result", {
@@ -374,24 +378,23 @@ function acknowledgeWorkOrder(res, options) {
       sqlState: options.error.code || null,
     }),
   });
-  notifyWorkOrder(options, messageDetail);
-  return res.status(200).json({
-    status: 200,
-    message: "Mensaje recibido",
+  const incomplete = options.failureStage === "request_validation";
+  const technical = options.error && ![400, 404, 409, 422].includes(options.error.status);
+  const isOrder = options.isCancellation || options.data?.trtype === "WO";
+  let status = technical ? 500 : incomplete ? 422 : 200;
+  if (status === 200 && isOrder) {
+    // El resultado funcional viaja por QADBuffer, nunca en el acuse HTTP.
+    const saved = await notifyWorkOrder(options, messageDetail);
+    if (!saved) status = 500;
+  }
+  const result = {
+    status,
     messageID: getMessageId(options.body, options.data),
-    ...(messageDetail && {
-      workOrderNumber: OT,
-      codigomensaje: options.status,
-      mensajedetalle: messageDetail,
-    }),
-    ...(["2500", "2501", "2504", "2505"].includes(options.status) && {
-      error: options.error.message,
-    }),
-    ...(options.failureStage === "request_validation" && {
-      workOrderNumber: getWorkOrderNumber(options.body, options.data),
-      error: options.error.message,
-    }),
-  });
+    workOrderNumber: getWorkOrderNumber(options.body) || OT,
+    mensaje: status === 500 ? "Error interno al procesar la OT"
+      : status === 422 ? options.error.message : "Mensaje recibido",
+  };
+  return res.status(status).json(result);
 }
 
 function requiredString(value, name) {
@@ -725,8 +728,7 @@ async function findActiveWorkOrders(client, base) {
 function workOrderMatchesRequest(workOrder, fields) {
   return (
     String(workOrder.productcode).trim() === String(fields.productCode).trim() &&
-    revisionBase(String(workOrder.batchcode).trim()) ===
-      revisionBase(String(fields.batchCode).trim()) &&
+    String(workOrder.batchcode).trim() === String(fields.batchCode).trim() &&
     Number(workOrder.launchedquantity) === Number(fields.launchedQuantity) &&
     String(workOrder.referencecode).trim() === String(fields.referenceCode).trim() &&
     String(workOrder.unit).trim().toLowerCase() ===
@@ -786,7 +788,7 @@ async function prepareWorkOrderCreate(client, data) {
   const latest = active[0];
   if (latest && workOrderMatchesRequest(latest, fields)) {
     return {
-      data: replaceInitialRevisionValues(data, latest.numof, latest.batchcode),
+      data: replaceInitialRevisionValues(data, latest.numof),
       alreadyExists: true,
     };
   }
@@ -810,7 +812,7 @@ async function prepareWorkOrderCreate(client, data) {
   };
   const nextNumber = await nextAvailableWorkOrderNumber(client, base);
   await ensureRevisionNotQueued(client, nextNumber);
-  data = replaceInitialRevisionValues(data, nextNumber, revisionValueForNumber(fields.batchCode, nextNumber));
+  data = replaceInitialRevisionValues(data, nextNumber);
   return {
     data: { ...data, entities: [...buildCancellationEntities(active), ...data.entities] },
     alreadyExists: false,
@@ -862,37 +864,31 @@ function readWorkOrderFormula(data) {
   const formulaValues = header.values
     .filter(({ valuename }) => valuename === "CODIGO_FO")
     .map(({ filler }) => optionalString(filler, "CODIGO_FO"));
-  const formulaCode = requiredString(formulaValues[0], "CODIGO_FO");
+  const formulaCode = requiredString(formulaValues[0], "CODIGO_FO").trim();
   return { formulaCode, productCode: requiredValue(header, "WOH_PRODUCTCODE") };
 }
 
 async function validateWorkOrderFormula(client, formula) {
   if (!formula) return;
   const { formulaCode, productCode } = formula;
-  const result = await client.query(
-    `
-      SELECT
-        TRIM(f.codeformule) AS codigo_fo,
-        TRIM(f.codeproduit) AS sku,
-        TRIM(f.etat) AS estado
-      FROM ${LIVE_SCHEMA}.xfp_formuleentete f
-      WHERE TRIM(f.codeformule) = TRIM($1)
-        AND TRIM(f.codeproduit) = TRIM($2)
-    `,
+  // Una sola lectura para validar la FO solicitada y la vigencia por SKU.
+  const { rows } = await client.query(
+    `SELECT TRIM(codeformule) AS codigo_fo, TRIM(etat) AS estado
+       FROM ${LIVE_SCHEMA}.xfp_formuleentete
+      WHERE TRIM(codeproduit) = TRIM($2)
+        AND (TRIM(codeformule) = TRIM($1) OR TRIM(etat) = 'V')`,
     [formulaCode, productCode]
   );
-
-  if (result.rowCount === 0) {
-    const error = new Error("FO NO EXISTE");
-    error.status = 400;
-    throw error;
+  const requested = rows.filter(row => row.codigo_fo === formulaCode);
+  if (!requested.length) throw workOrderInputError("FO NO EXISTE", "2502");
+  const active = rows.filter(row => row.estado === "V");
+  if (active.length > 1) {
+    throw workOrderInputError(
+      `SKU ${productCode} tiene más de una FO vigente. No se creó la OT.`, "2508"
+    );
   }
-
-  const formulaValidated = result.rows.some((row) => row.estado === "V");
-  if (!formulaValidated) {
-    const error = new Error("FO Existe pero no es valido");
-    error.status = 400;
-    throw error;
+  if (!requested.some(row => row.estado === "V")) {
+    throw workOrderInputError("FO Existe pero no es valido", "2503");
   }
 }
 
@@ -987,7 +983,7 @@ async function nextAvailableWorkOrderNumber(client, base) {
   return next;
 }
 
-function replaceInitialRevisionValues(data, workOrderNumber, batchCode) {
+function replaceInitialRevisionValues(data, workOrderNumber) {
   return {
     ...data,
     entities: data.entities.map((entity) => {
@@ -1013,30 +1009,11 @@ function replaceInitialRevisionValues(data, workOrderNumber, batchCode) {
           ) {
             return { ...value, filler: workOrderNumber };
           }
-          if (
-            entity.entitytype === "WO_H_CREATE_MODIFY" &&
-            value.valuename === "WOH_BATCHCODE"
-          ) {
-            return { ...value, filler: batchCode };
-          }
           return value;
         }),
       };
     }),
   };
-}
-
-function revisionValueForNumber(value, workOrderNumber) {
-  const workOrderRevision = parseRevision(workOrderNumber);
-  if (workOrderRevision.ordinal === 0) return value;
-  const base = revisionBase(value);
-  const revision = formatRevision(base, workOrderRevision.ordinal);
-  if (revision.length > 10) {
-    throw invalid(
-      `El nuevo valor ${revision} no puede superar 10 caracteres en Pharma`
-    );
-  }
-  return revision;
 }
 
 function validateBody(body) {
@@ -1334,7 +1311,7 @@ function buildSingleCancellationBody(batch, order, index) {
 async function handleBatchRequest(req, res) {
   const batch = req.body || {};
   if (!Array.isArray(batch.orders) || batch.orders.length === 0) {
-    return res.status(400).json({ error: "orders debe contener al menos una OT" });
+    return res.status(400).json({ status: 400, error: "orders debe contener al menos una OT" });
   }
 
   const isCancellation = req.path === "/api/work-orders/cancel";
@@ -1354,12 +1331,18 @@ async function handleBatchRequest(req, res) {
       const identity = {
         index,
         workOrderNumber: getWorkOrderNumber(order),
-        messageID: getMessageId(order),
+        messageID: getMessageId(order) ?? batch.messageID ?? null,
       };
+      let body;
       try {
-        const body = isCancellation
+        body = isCancellation
           ? buildSingleCancellationBody(batch, order, index)
           : buildSingleCreationBody(batch, order, index);
+      } catch (error) {
+        return { ...identity, status: 422, mensaje: error.message };
+      }
+
+      try {
         const response = await fetchWithTls(
           `${baseUrl}${isCancellation ? "/api/work-orders/cancel" : "/api/imports"}`,
           {
@@ -1371,13 +1354,14 @@ async function handleBatchRequest(req, res) {
             body: JSON.stringify(body),
           }
         );
-        return {
-          ...identity,
-          status: response.status,
-          response: await response.json(),
-        };
+        if ([200, 422, 500].includes(response.status)) {
+          const result = await response.json();
+          return { ...identity, ...result, index, status: response.status };
+        }
+        throw new Error("PharmaService respondió HTTP " + response.status);
       } catch (error) {
-        return { ...identity, status: 400, response: { error: error.message } };
+        writeIntegrationLog("batch_record_error", { ...identity, error: error.message });
+        return { ...identity, status: 500, mensaje: "Error interno al procesar la OT" };
       }
     })
   );
@@ -1390,8 +1374,11 @@ app.post(["/api/imports", "/api/work-orders/cancel"], limits.importLimiter, toke
     return res.status(401).json({ error: "API key inválida" });
   }
 
-  if (Array.isArray(req.body?.orders)) {
+  if (req.body && Object.hasOwn(req.body, "orders")) {
     return handleBatchRequest(req, res);
+  }
+  if (req.path === "/api/imports" && !Array.isArray(req.body?.entities)) {
+    return res.status(400).json({ status: 400, error: "Enviá orders para un lote o entities para una OT individual" });
   }
 
   const requestBody = req.body || {};
@@ -1404,10 +1391,15 @@ app.post(["/api/imports", "/api/work-orders/cancel"], limits.importLimiter, toke
     OT: getWorkOrderNumber(requestBody),
   });
   let data;
+  let formula;
   try {
     data = isCancellation
       ? validateCancellationBody(req.body)
       : validateBody(req.body);
+    if (isCancellation || data.trtype === "WO") {
+      requiredString(getMessageId(requestBody, data), "messageID");
+    }
+    if (!isCancellation) formula = readWorkOrderFormula(data);
   } catch (error) {
     return acknowledgeWorkOrder(res, {
       body: requestBody,
@@ -1447,9 +1439,7 @@ app.post(["/api/imports", "/api/work-orders/cancel"], limits.importLimiter, toke
     } else {
       failureStage = "sku_validation";
       await validateWorkOrderSku(client, data);
-      failureStage = "request_validation";
-      const formula = readWorkOrderFormula(data);
-      failureStage = "formula_validation";
+      failureStage = "active_formula_check";
       await validateWorkOrderFormula(client, formula);
 
       failureStage = "work_order_preparation";
@@ -1542,12 +1532,36 @@ app.post(["/api/imports", "/api/work-orders/cancel"], limits.importLimiter, toke
         await ensureRevisionNotQueued(client, nextNumber);
       }
       data = { ...data, entities: creationEntities };
+      // La espera de cancelaciones separa dos transacciones.
+      failureStage = "active_formula_check";
+      await validateWorkOrderFormula(client, formula);
     }
 
     // La FK valida que el tipo exista, pero no que la entidad pertenezca al
     // mismo flujo. Esto evita, por ejemplo, una entidad ITEM dentro de WO.
     failureStage = "xsi_catalog_validation";
     await validateTransferEntities(client, data.trtype, data.entities);
+
+    // Desactivado: el alta nunca cambia el estado de las FO.
+    // if (formula) {
+      // failureStage = "formula_validation";
+      // const { formulaCode, productCode } = formula;
+      // await client.query(
+        // "SELECT pg_advisory_xact_lock(hashtextextended('pharma-fo:' || TRIM($1), 0))",
+        // [productCode]
+      // );
+      // await validateWorkOrderFormula(client, formula);
+
+      // failureStage = "formula_status_update";
+      // await client.query(
+        // `UPDATE ${LIVE_SCHEMA}.xfp_formuleentete AS f
+         // SET etat = 'A'
+         // WHERE TRIM(f.codeproduit) = TRIM($1)
+           // AND TRIM(f.codeformule) <> TRIM($2)
+           // AND TRIM(f.etat) = 'V'`,
+        // [productCode, formulaCode]
+      // );
+    // }
 
     failureStage = "xsi_insert";
     await client.query("SET LOCAL lock_timeout = '5s'");
@@ -1683,6 +1697,7 @@ app.post(["/api/imports", "/api/work-orders/cancel"], limits.importLimiter, toke
       data,
       isCancellation,
       status: "pending",
+      transferId,
     });
   } catch (error) {
     if (transactionStarted) {

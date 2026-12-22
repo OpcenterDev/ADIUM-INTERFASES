@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Equivalencias entre la unidad recibida desde QAD y la unidad enviada a Pharma.
-  Las entradas con target vacío quedan sin conversión hasta completar el código.
+  Las entradas con target vacío se rechazan hasta completar el código de destino.
 -->
 <unitEquivalences>
   <unit incoming="CJ" target="" multiplier="1" />

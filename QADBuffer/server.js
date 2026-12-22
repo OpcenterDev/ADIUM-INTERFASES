@@ -14,13 +14,6 @@ const PORT = Number(process.env.PORT) || 3400;
 const BIND_HOST = process.env.BIND_HOST || '127.0.0.1';
 const XML_PATH = path.join(__dirname, 'TemporaryRevision.xml');
 const MESSAGE_IDS_PATH = path.join(__dirname, 'WorkOrderMessageIds.json');
-const STATE_CODES = JSON.parse(process.env.QAD_OT_STATE_CODES || '{}');
-if (!STATE_CODES || typeof STATE_CODES !== 'object' || Array.isArray(STATE_CODES) ||
-    Object.values(STATE_CODES).some((entry) => !entry || typeof entry.code !== 'string' ||
-      !/^2\d{3}$/.test(entry.code) || ['2200','2201','2500','2501','2502','2503','2504','2505'].includes(entry.code) ||
-      typeof entry.description !== 'string' || !entry.description.trim())) {
-  throw new Error('QAD_OT_STATE_CODES debe definir códigos 2000 libres y su descripción.');
-}
 const SERVICE_CLIENT_ID = process.env.SERVICE_CLIENT_ID || '';
 const SERVICE_CLIENT_SECRET = process.env.SERVICE_CLIENT_SECRET || '';
 const SERVICE_JWT_ISSUER = process.env.SERVICE_JWT_ISSUER || 'pharma-integration';
@@ -158,11 +151,18 @@ function appendRevision(root, revision) {
   if (revision.eventId) element.ele('eventId').txt(revision.eventId).up();
   if (revision.qadBatchCode) element.ele('qadBatchCode').txt(revision.qadBatchCode).up();
   if (revision.ebrBatchCode) element.ele('ebrBatchCode').txt(revision.ebrBatchCode).up();
+  if (revision.xsiTransferId) element.ele('xsiTransferId').txt(revision.xsiTransferId).up();
   if (revision.cancellationTargets) element.ele('cancellationTargets').txt(revision.cancellationTargets).up();
   element.up();
 }
 
 function getRevisionData(body) {
+  const xsiTransferId = body.xsiTransferId;
+  if (xsiTransferId !== undefined && (typeof xsiTransferId !== 'string' || !/^\d{1,19}$/.test(xsiTransferId))) {
+    const error = new Error('xsiTransferId inválido.');
+    error.statusCode = 400;
+    throw error;
+  }
   const batch = body.qadBatchCode !== undefined || body.ebrBatchCode !== undefined
     ? {
         qadBatchCode: requiredString(body.qadBatchCode, 'qadBatchCode'),
@@ -183,6 +183,7 @@ function getRevisionData(body) {
   }
   return {
     ...batch,
+    ...(xsiTransferId && { xsiTransferId }),
     ...(cancellationTargets && { cancellationTargets }),
     messageID: requiredString(body.messageID, 'messageID'),
     OT: requiredString(body.OT, 'OT'),
@@ -204,7 +205,7 @@ app.post('/temporary-revision', requireServiceJwt, async (req, res, next) => {
       );
 
       if (existing) {
-        for (const field of ['messageID', 'OT', 'status', 'datetime', 'messageDetail', 'qadBatchCode', 'ebrBatchCode', 'cancellationTargets']) {
+        for (const field of ['messageID', 'OT', 'status', 'datetime', 'messageDetail', 'qadBatchCode', 'ebrBatchCode', 'cancellationTargets', 'xsiTransferId']) {
           if (revision[field] === undefined) continue;
           const fieldNode = Array.from(existing.node.childNodes || []).find(
             (child) => child.nodeType === 1 && child.nodeName === field,
@@ -236,28 +237,54 @@ app.post('/work-order-state', requireServiceJwt, async (req, res, next) => {
     const eventId = requiredString(body.eventId, 'eventId');
     const datetime = requiredString(body.datetime, 'datetime');
     const transition = previous + '->' + state;
-    const mapping = Object.hasOwn(STATE_CODES, transition) ? STATE_CODES[transition] : null;
-    if (previous === state || !mapping) {
+    if (previous === state) {
       return res.status(200).json({ ok: true, action: 'ignored', transition });
     }
 
     const result = await withXmlLock(async () => {
       const { document, root, revisions } = await readTemporaryRevisions();
       if (revisions.some(({ data }) => data.eventId === eventId)) return 'duplicate';
-      const original = (await readWorkOrderMessageIds()).get(OT);
-      if (!original) return 'unmapped';
-      appendRevision(root, {
-        eventId, OT, messageID: original.messageID, status: mapping.code, datetime,
-        messageDetail: original.qadWorkOrderNumber + ' / ' + mapping.description,
-      });
+      const element = root.ele('TemporaryRevision');
+      element.ele('OT').txt(OT);
+      element.ele('state').txt(state);
+      element.ele('eventId').txt(eventId);
+      element.ele('datetime').txt(datetime);
       await writeTemporaryRevisions(document);
       return 'created';
     });
 
-    if (result === 'unmapped') {
-      return res.status(404).json({ ok: false, message: 'No existe el messageID original para la OT ' + OT });
-    }
     return res.status(result === 'created' ? 201 : 200).json({ ok: true, action: result });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+app.patch('/temporary-revision/xsi-error', requireServiceJwt, async (req, res, next) => {
+  try {
+    const body = req.body || {};
+    const messageID = requiredString(body.messageID, 'messageID');
+    const OT = requiredString(body.OT, 'OT');
+    const { xsiTransferId, messageDetail } = body;
+    if (typeof xsiTransferId !== 'string' || !/^\d{1,19}$/.test(xsiTransferId) ||
+        typeof messageDetail !== 'string' || !messageDetail.trim()) {
+      return res.status(400).json({ ok: false, message: 'Faltan la transferencia XSI o la descripción del error.' });
+    }
+    const updated = await withXmlLock(async () => {
+      const { document, revisions } = await readTemporaryRevisions();
+      const entry = revisions.find(({ data }) =>
+        !data.eventId && data.messageID === messageID && data.OT === OT &&
+        data.xsiTransferId === xsiTransferId && data.status === 'pending',
+      );
+      if (!entry) return false;
+      for (const [field, value] of Object.entries({ status: '2506', messageDetail })) {
+        const child = Array.from(entry.node.childNodes).find((node) => node.nodeName === field);
+        if (child) child.textContent = value;
+        else entry.node.appendChild(create().ele(field).txt(value).node);
+      }
+      await writeTemporaryRevisions(document);
+      return true;
+    });
+    return res.status(updated ? 200 : 404).json({ ok: updated });
   } catch (error) {
     return next(error);
   }
@@ -269,10 +296,14 @@ app.patch('/temporary-revision', requireServiceJwt, async (req, res, next) => {
     const messageID = requiredString(body.messageID, 'messageID');
     const OT = requiredString(body.OT, 'OT');
     const eventId = body.eventId || '';
-    const { retryCount, retryExhausted, qadDelivered } = body;
+    const { retryCount, retryExhausted, qadDelivered, status, messageDetail } = body;
     if (!Number.isInteger(retryCount) || retryCount < 0 || retryCount > 5 ||
         typeof retryExhausted !== 'boolean' || typeof qadDelivered !== 'boolean') {
       return res.status(400).json({ ok: false, message: 'Datos de reintento inválidos.' });
+    }
+    if (status !== undefined && (status !== '2507' || !retryExhausted || qadDelivered ||
+      typeof messageDetail !== 'string' || !messageDetail.trim())) {
+      return res.status(400).json({ ok: false, message: 'Estado de rechazo de QAD inválido.' });
     }
     const updated = await withXmlLock(async () => {
       const { document, revisions } = await readTemporaryRevisions();
@@ -280,7 +311,9 @@ app.patch('/temporary-revision', requireServiceJwt, async (req, res, next) => {
         data.messageID === messageID && data.OT === OT && (data.eventId || '') === eventId,
       );
       if (!match) return false;
-      for (const [field, value] of Object.entries({ retryCount, retryExhausted, qadDelivered })) {
+      const fields = { retryCount, retryExhausted, qadDelivered };
+      if (status === '2507') Object.assign(fields, { status, messageDetail });
+      for (const [field, value] of Object.entries(fields)) {
         const child = Array.from(match.node.childNodes).find((node) => node.nodeName === field);
         if (child) child.textContent = String(value);
         else match.node.appendChild(create().ele(field).txt(String(value)).node);
