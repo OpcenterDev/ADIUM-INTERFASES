@@ -1,0 +1,25 @@
+{
+  "trtype": "ITEM_OBSOLETE",
+  "description": "Baja de material",
+  "messageID": "BATCH00002",
+  "items": [
+    {
+      "description": "Baja de MP-003",
+      "entities": [
+        {
+          "entitytype": "ITEM_OBSOLETE",
+          "values": [
+            {
+              "valuename": "MESSAGE_ID",
+              "filler": "MAT00003"
+            },
+            {
+              "valuename": "ITEM_ITEMCODE",
+              "filler": "MP-003"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

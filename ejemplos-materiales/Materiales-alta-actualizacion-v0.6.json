@@ -1,0 +1,131 @@
+{
+  "trtype": "ITEM",
+  "description": "Alta o actualización de materiales",
+  "messageID": "BATCH00001",
+  "items": [
+    {
+      "description": "Material TEST_AO",
+      "entities": [
+        {
+          "entitytype": "ITEM_CREATE_MODIFY_VALIDATE",
+          "values": [
+            {
+              "valuename": "MESSAGE_ID",
+              "filler": "MAT00001"
+            },
+            {
+              "valuename": "ITEM_ITEMCODE",
+              "filler": "TEST_AO"
+            },
+            {
+              "valuename": "ITEM_PRINCIPALDESCRIPTION",
+              "filler": "Material de prueba"
+            },
+            {
+              "valuename": "ITEM_LARGEDESCRIPTION",
+              "filler": "Material de prueba para alta o actualización"
+            },
+            {
+              "valuename": "ITEM_STOCKUNIT",
+              "filler": "UN"
+            },
+            {
+              "valuename": "ITEM_VALIDITYTIME",
+              "filler": 4
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTE2",
+              "filler": 24
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTE3",
+              "filler": 0
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTE4",
+              "filler": 50
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTE5",
+              "filler": 15
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTE6",
+              "filler": 30
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTEUNIT1",
+              "filler": "NO"
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTEUNIT7",
+              "filler": "SI"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Material MP-002",
+      "entities": [
+        {
+          "entitytype": "ITEM_CREATE_MODIFY_VALIDATE",
+          "values": [
+            {
+              "valuename": "MESSAGE_ID",
+              "filler": "MAT00002"
+            },
+            {
+              "valuename": "ITEM_ITEMCODE",
+              "filler": "MP-002"
+            },
+            {
+              "valuename": "ITEM_PRINCIPALDESCRIPTION",
+              "filler": "Segundo material"
+            },
+            {
+              "valuename": "ITEM_LARGEDESCRIPTION",
+              "filler": "Material de prueba en gramos"
+            },
+            {
+              "valuename": "ITEM_STOCKUNIT",
+              "filler": "GR"
+            },
+            {
+              "valuename": "ITEM_VALIDITYTIME",
+              "filler": 12
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTE2",
+              "filler": 12
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTE3",
+              "filler": 10
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTE4",
+              "filler": 60
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTE5",
+              "filler": 18
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTE6",
+              "filler": 25
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTEUNIT1",
+              "filler": "SI"
+            },
+            {
+              "valuename": "ITEM_NUMERICNOTEUNIT7",
+              "filler": "NO"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

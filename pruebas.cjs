@@ -14,6 +14,7 @@ const shared=process.argv[3],fixture=p.join(shared,"notification.json");
 let sent,failRequest=false;
 const load=key=>key==="./tls"?{configuredUrl:x=>x,fetchWithTls:async(url,options)=>{if(options.signal){sent=JSON.parse(options.body);return {ok:true,status:201}}if(failRequest)throw Error("mock");return {status:200,json:async()=>({status:200,mensaje:"OK"})}}}:local(key);
 if(name==="PharmaService"){
+local("dotenv").config({path:p.join(dir,".env")});
 const api=new Function("require","__dirname",src+"\nreturn {readWorkOrderFormula,validateWorkOrderFormula,describeWorkOrderResult,handleBatchRequest,isNonModifiableWorkOrder,acknowledgeWorkOrder}")(load,tmp);
 for(const estado of ["E","S","V"])assert.equal(api.isNonModifiableWorkOrder({estado}),estado!=="V");
 const wo={trtype:"WO",entities:[{entitytype:"WO_H_CREATE_MODIFY",values:[{valuename:"WOH_PRODUCTCODE",filler:"SKU1"}]}]};

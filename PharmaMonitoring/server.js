@@ -483,6 +483,21 @@ async function processRevision(revision) {
   }
 }
 
+const materialMonitor = require('./materials');
+const materialConfig = {
+  pool, live: LIVE_SCHEMA, xsi: XSI_SCHEMA, timeout: PENDING_TIMEOUT_MS,
+  success: (process.env.MATERIAL_XSI_SUCCESS_STATUSES || 'COMPLETED').toUpperCase()
+    .split(',').map(s => s.trim()).filter(s => s && !['READY','RETRY','ERROR'].includes(s)),
+  buffer: require('../material-buffer.cjs')(QAD_BUFFER_URL, fetchWithTls, serviceAuthorization),
+  send: sendToQad, log: writeMonitoringLog,
+};
+
+async function pollMaterials() {
+  try { await materialMonitor.poll(materialConfig); }
+  catch (error) { writeMonitoringLog('materials_buffer_error', {error: error.message}); }
+  if (!stopped) setTimeout(pollMaterials, MONITOR_INTERVAL_MS);
+}
+
 async function poll() {
   try {
     const revisions = await readRevisions();
@@ -560,4 +575,5 @@ console.log(`PharmaMonitoring iniciado.`);
 console.log(`XML observado: ${XML_PATH}`);
 console.log(`Intervalo: ${MONITOR_INTERVAL_MS} ms; timeout pending: ${PENDING_TIMEOUT_MS} ms`);
 void poll();
+if (process.env.OPCENTER_LIVE_SCHEMA && process.env.OPCENTER_XSI_SCHEMA) void pollMaterials();
 if (process.env.QAD_OT_STATUS_LISTEN === 'true') void listenForWorkOrderStates();

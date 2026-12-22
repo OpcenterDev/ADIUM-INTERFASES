@@ -13,5 +13,6 @@ daemon/
 *.tmp
 *.bak
 TemporaryRevision.xml
+TemporaryItems.xml
 WorkOrderMessageIds.json
 SHA256.csv

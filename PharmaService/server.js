@@ -1,4 +1,4 @@
-require("dotenv").config();
+require("dotenv").config({ path: require("node:path").join(__dirname, ".env") });
 
 const express = require("express");
 const jwt = require("jsonwebtoken");
@@ -56,6 +56,7 @@ const opcenterSchemas = {
 const TRANSFER_DEFINITIONS = Object.freeze({
   CONT: { direction: "XSI_TO_XFP", scriptCode: "XSI2XFP_CONTAINER" },
   FORMULA: { direction: "XSI_TO_XFP", scriptCode: "XSI2XFP_FORMULA" },
+  ITEM_OBSOLETE: { direction: "XSI_TO_XFP", scriptCode: process.env.MATERIAL_OBSOLETE_SCRIPT || "XSI2XFP_ITEM" },
   ITEM: { direction: "XSI_TO_XFP", scriptCode: "XSI2XFP_ITEM" },
   LOT: { direction: "XSI_TO_XFP", scriptCode: "XSI2XFP_LOT" },
   PERSON: { direction: "XSI_TO_XFP", scriptCode: "XSI2XFP_PERSON" },
@@ -1136,6 +1137,7 @@ async function createImportTransfer(client, data) {
     [transferId, data.trtype, data.mode_, data.filler, data.description]
   );
 
+  const material = ["ITEM","ITEM_OBSOLETE"].includes(data.trtype);
   const createdEntities = [];
   const entitiesWithIds = data.entities.map((entity) => {
     const id = entityId.toString();
@@ -1165,7 +1167,7 @@ async function createImportTransfer(client, data) {
         )
       VALUES
         ($1, $2, $3, $4, CURRENT_TIMESTAMP,
-         NULL, NULL, NULL, NULL, 0, $5)
+         ${material ? "CURRENT_TIMESTAMP, NULL, NULL, '|'" : "NULL, NULL, NULL, NULL"}, 0, $5)
       `,
       [
         currentEntityId,
@@ -1368,6 +1370,19 @@ async function handleBatchRequest(req, res) {
 
   return res.status(200).json({ status: 200, results });
 }
+
+const materialBuffer = require("../material-buffer.cjs")(NOTIFICATION_SERVICE_URL, fetchWithTls, serviceAuthorization);
+app.post("/api/materials", limits.importLimiter, tokenService.authenticate.bind(tokenService),
+  require("./materials").receive(jobs => {
+    if (!process.env.OPCENTER_LIVE_SCHEMA || !process.env.OPCENTER_XSI_SCHEMA) {
+      throw new Error("Faltan esquemas de materiales");
+    }
+    return materialBuffer("POST", {
+      batchID: jobs[0].batchID,
+      jobs: jobs.map(({batchID, ...job}) => job)
+    });
+  })
+);
 
 app.post(["/api/imports", "/api/work-orders/cancel"], limits.importLimiter, tokenService.authenticate.bind(tokenService), async (req, res) => {
   if (false) {
@@ -1777,6 +1792,12 @@ const bindHost = process.env.BIND_HOST || "0.0.0.0";
 const server = createServer(app);
 server.listen(port, bindHost, () => {
   writeIntegrationLog("opcenter_schema_config", opcenterSchemas);
+  if (NOTIFICATION_SERVICE_URL && process.env.OPCENTER_LIVE_SCHEMA && process.env.OPCENTER_XSI_SCHEMA) {
+    require("./material-worker").start({
+      buffer: materialBuffer, pool, live: LIVE_SCHEMA, xsi: XSI_SCHEMA,
+      units: loadUnitEquivalences, insert: createImportTransfer, log: writeIntegrationLog
+    });
+  }
   console.log(`API escuchando en http://${bindHost}:${port}`);
 });
 server.requestTimeout = 30_000;

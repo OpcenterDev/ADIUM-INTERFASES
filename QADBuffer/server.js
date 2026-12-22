@@ -355,6 +355,8 @@ app.delete('/temporary-revision', requireServiceJwt, async (req, res, next) => {
   }
 });
 
+require('./materials').install(app, requireServiceJwt, withXmlLock, path.join(__dirname, 'TemporaryItems.xml'));
+
 app.get('/health', (_req, res) => res.status(200).json({ status: 'ok' }));
 
 app.use((error, req, res, next) => {
