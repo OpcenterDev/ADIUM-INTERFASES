@@ -22,7 +22,11 @@ textarea,pre{width:100%;font:13px/1.6 Consolas,monospace;tab-size:2}textarea{res
     <div class="setup">
       <label>URL base de PharmaService<input id="base" type="url" value="http://127.0.0.1:3000" spellcheck="false"></label>
       <label>Solicitud de ejemplo<select id="preset">
-        <option value="create">Alta de OT</option><option value="cancel">Cancelar OT</option><option value="health">Consultar salud</option>
+        <option value="create">Alta de OT</option><option value="cancel">Cancelar OT</option>
+        <option value="materials">Alta o actualización de materiales</option>
+        <option value="obsolete">Baja de materiales</option>
+        <option value="partial">Materiales · rechazo parcial</option>
+        <option value="health">Consultar salud</option>
       </select></label>
       <button type="button" id="load">Cargar ejemplo</button>
     </div>
@@ -30,7 +34,7 @@ textarea,pre{width:100%;font:13px/1.6 Consolas,monospace;tab-size:2}textarea{res
       <legend>Autenticación automática de PharmaService</legend>
       <label>Client ID<input id="clientId" value="postman-pharma" autocomplete="off" spellcheck="false"></label>
       <label>Client secret<input id="clientSecret" type="password" autocomplete="off" spellcheck="false"></label>
-      <small>Para altas y cancelaciones en la URL base, la consola obtiene y aplica el token al enviar. Las credenciales quedan en esta pestaña.</small>
+      <small>Para órdenes y materiales en la URL base, la consola obtiene y aplica el token al enviar. Las credenciales quedan en esta pestaña.</small>
     </fieldset>
     <div class="request-line">
       <select id="method" aria-label="Método HTTP"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select>
@@ -71,8 +75,63 @@ const examples = {
     ]
   }],
   cancel: ['POST','/api/work-orders/cancel',{messageID:'QAD-CANCEL-047',workOrderNumber:'OT047',description:'Cancelación desde consola'}],
+  materials: ['POST','/api/materials',{
+    trtype: "ITEM", description: "Alta o actualización de materiales", messageID: "BATCH00001",
+    items: [
+      {description: "Material TEST_AO", entities: [{entitytype: "ITEM_CREATE_MODIFY_VALIDATE", values: values({
+        MESSAGE_ID: "MAT00001",
+        ITEM_ITEMCODE: "TEST_AO",
+        ITEM_PRINCIPALDESCRIPTION: "Material de prueba",
+        ITEM_LARGEDESCRIPTION: "Material de prueba para alta o actualización",
+        ITEM_STOCKUNIT: "UN",
+        ITEM_VALIDITYTIME: 4,
+        ITEM_NUMERICNOTE2: 24,
+        ITEM_NUMERICNOTE3: 0,
+        ITEM_NUMERICNOTE4: 50,
+        ITEM_NUMERICNOTE5: 15,
+        ITEM_NUMERICNOTE6: 30,
+        ITEM_NUMERICNOTEUNIT1: "NO",
+        ITEM_NUMERICNOTEUNIT7: "SI",
+      })}]},
+      {description: "Material MP-002", entities: [{entitytype: "ITEM_CREATE_MODIFY_VALIDATE", values: values({
+        MESSAGE_ID: "MAT00002",
+        ITEM_ITEMCODE: "MP-002",
+        ITEM_PRINCIPALDESCRIPTION: "Segundo material",
+        ITEM_LARGEDESCRIPTION: "Material de prueba en gramos",
+        ITEM_STOCKUNIT: "GR",
+        ITEM_VALIDITYTIME: 12,
+        ITEM_NUMERICNOTE2: 12,
+        ITEM_NUMERICNOTE3: 10,
+        ITEM_NUMERICNOTE4: 60,
+        ITEM_NUMERICNOTE5: 18,
+        ITEM_NUMERICNOTE6: 25,
+        ITEM_NUMERICNOTEUNIT1: "SI",
+        ITEM_NUMERICNOTEUNIT7: "NO",
+      })}]},
+    ]
+  }],
+  obsolete: ['POST','/api/materials',{
+    trtype: "ITEM_OBSOLETE", description: "Baja de material", messageID: "BATCH00002",
+    items: [
+      {description: "Baja de MP-003", entities: [{entitytype: "ITEM_OBSOLETE", values: values({
+        MESSAGE_ID: "MAT00003",
+        ITEM_ITEMCODE: "MP-003",
+      })}]},
+    ]
+  }],
   health: ['GET','/health']
 };
+// Un material válido y otro sin unidad para probar la aceptación parcial.
+const partial = structuredClone(examples.materials[2]);
+partial.messageID = 'BATCH00003';
+partial.description = 'Prueba de rechazo parcial por unidad vacía';
+partial.items.forEach((item, index) => {
+  const fields = item.entities[0].values;
+  fields.find(v => v.valuename === 'MESSAGE_ID').filler = ['MAT00004', 'MAT00005'][index];
+});
+partial.items[1].entities[0].values.find(v => v.valuename === 'ITEM_STOCKUNIT').filler = '';
+examples.partial = ['POST','/api/materials',partial];
+
 let tokens = {};
 let response = null;
 let view = 'body';
@@ -123,7 +182,7 @@ function isProtectedRequest(request) {
   const base = new URL(controls.base.value);
   const url = new URL(request.url);
   return request.method === 'POST' && url.origin === base.origin &&
-    ['/api/imports', '/api/work-orders/cancel'].includes(url.pathname.replace(/\/+$/, ''));
+    ['/api/imports', '/api/work-orders/cancel', '/api/materials'].includes(url.pathname.replace(/\/+$/, ''));
 }
 
 function readCredentials() {

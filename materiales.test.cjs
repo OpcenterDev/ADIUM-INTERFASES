@@ -114,3 +114,37 @@ test('SQL de PharmaService y script en esquemas del entorno',async()=>{
     assert.equal(result.entities[0].status,'READY');
   }
 });
+
+test('Consola: ejemplos editables, Bearer en la URL base y rechazo parcial',async()=>{
+  const html=fs.readFileSync(path.join(__dirname,'Consola QAD EBR/index.html'),'utf8');
+  const controls=new Map();
+  const document={
+    getElementById(id){
+      if(!controls.has(id)) controls.set(id,{value:id==='base'?'http://localhost:3000':id==='preset'?'create':'',
+        addEventListener(type,fn){this[type]=fn;}});
+      return controls.get(id);
+    },
+    querySelectorAll(){return [];}
+  };
+  const api=new Function('document',html.split('<script>')[1].split('</script>')[0]+';return {controls,isProtectedRequest}')(document);
+  const c=api.controls;
+  for(const key of ['materials','obsolete','partial']){
+    assert.ok(html.includes('value="'+key+'"'));
+    c.preset.value=key;
+    c.preset.change();
+    assert.equal(c.url.value,'http://localhost:3000/api/materials');
+    assert.equal(c.method.value,'POST');
+    assert.equal(c.headers.value,'Content-Type: application/json');
+    assert.ok(api.isProtectedRequest({method:'POST',url:c.url.value}));
+    assert.ok(!api.isProtectedRequest({method:'POST',url:'http://localhost:4000/api/materials'}));
+    const body=JSON.parse(c.body.value);
+    if(key!=='partial') assert.deepEqual(body,key==='materials'?batch:baja);
+    else {
+      const result=await receive(async()=>[])({body},res);
+      assert.deepEqual(result.results.map(r=>r.status),[201,400]);
+    }
+    c.body.value='{}';
+    c.load.click();
+    assert.deepEqual(JSON.parse(c.body.value),body);
+  }
+});
